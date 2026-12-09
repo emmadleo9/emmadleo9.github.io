@@ -132,14 +132,21 @@
     }
     .logo span { color: var(--green); }
     .links { display: flex; align-items: center; gap: 26px; }
-    .links a {
+    .links > a,
+    .dropdown > button {
       position: relative;
       color: var(--muted);
       font-size: 14px;
       font-weight: 600;
       transition: color 0.2s;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .links a::after {
+    .links > a::after,
+    .dropdown > button::after {
       content: "";
       position: absolute;
       left: 0;
@@ -149,8 +156,42 @@
       background: var(--gradient);
       transition: right 0.25s;
     }
-    .links a:hover { color: #fff; }
-    .links a:hover::after { right: 0; }
+    .links > a:hover,
+    .dropdown > button:hover { color: #fff; }
+    .links > a:hover::after,
+    .dropdown > button:hover::after { right: 0; }
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 18px);
+      right: -16px;
+      min-width: 220px;
+      display: grid;
+      gap: 2px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(2, 4, 3, 0.98);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: 0.18s ease;
+    }
+    .dropdown.open .dropdown-menu,
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dropdown-menu a:hover { color: #fff; background: rgba(85, 255, 139, 0.08); }
 
     .hero {
       min-height: 100vh;
@@ -507,6 +548,30 @@
       font-family: "IBM Plex Mono", monospace;
     }
     .link-card strong { font-family: "IBM Plex Mono", monospace; font-size: 15px; }
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .foundation-card {
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(13,23,17,.82);
+    }
+    .foundation-card strong { color: #fff; font-size: 17px; }
+    .foundation-card span { color: var(--muted); font-size: 13px; }
+    .foundation-thanks {
+      margin-top: 24px;
+      color: var(--green);
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 700;
+      text-align: center;
+    }
 
     footer {
       padding: 34px 0;
@@ -692,6 +757,7 @@
       .research-panel { grid-template-columns: 1fr; }
       .research-lead { padding: 26px; }
       .link-grid { grid-template-columns: 1fr 1fr; }
+      .foundation-grid { grid-template-columns: 1fr; }
       footer .wrap { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -701,10 +767,16 @@
     <div class="wrap">
       <a class="logo" href="#top" aria-label="KRYV-NEXUS home">KRYV<span>-NEXUS</span></a>
       <div class="links">
-        <a href="#story">Story</a>
-        <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
         <a href="#contact">Contact</a>
+        <div class="dropdown" id="navDropdown">
+          <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">Explore ▾</button>
+          <div class="dropdown-menu" id="navMenu" role="menu">
+            <a href="#story" role="menuitem">01 · Story</a>
+            <a href="#projects" role="menuitem">02 · Projects</a>
+            <a href="#research" role="menuitem">03 · Research</a>
+            <a href="#foundation" role="menuitem">04 · Foundation Behind Emmad Safdar</a>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
@@ -875,6 +947,34 @@
       </div>
     </section>
 
+    <section class="section" id="foundation">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Foundation Behind Emmad Safdar</p>
+          <h2>The people behind <span class="gradient-text">the backbone.</span></h2>
+        </div>
+        <div class="foundation-grid reveal">
+          <article class="foundation-card">
+            <strong data-terminal="Safdar Anwar"></strong>
+            <span>Supportive Father</span>
+          </article>
+          <article class="foundation-card">
+            <strong data-terminal="Saira Safdar"></strong>
+            <span>Supportive Sister</span>
+          </article>
+          <article class="foundation-card">
+            <strong data-terminal="Faseeh Babar"></strong>
+            <span>Supportive Friend and Resource Helper</span>
+          </article>
+          <article class="foundation-card">
+            <strong data-terminal="Yaameen Babar"></strong>
+            <span>Supportive Friend</span>
+          </article>
+        </div>
+        <p class="foundation-thanks reveal" data-terminal="You all are my backbone hats off to you all."></p>
+      </div>
+    </section>
+
     <section class="section" id="contact">
       <div class="wrap">
         <div class="section-heading reveal">
@@ -890,10 +990,13 @@
             <span>Research</span>
             <strong>ORCID ↗</strong>
           </a>
-          <!-- REPLACE WITH YOUR REAL LINKEDIN URL -->
-          <a class="link-card" href="#" aria-label="LinkedIn profile - replace this placeholder URL">
-            <span>Professional · Placeholder</span>
+          <a class="link-card" href="https://www.linkedin.com/in/emmad-safdar-a907b42a6?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">
+            <span>Professional</span>
             <strong>LinkedIn ↗</strong>
+          </a>
+          <a class="link-card" href="https://www.instagram.com/cinder.walker" target="_blank" rel="noopener">
+            <span>Social</span>
+            <strong>Instagram ↗</strong>
           </a>
           <a class="link-card" href="mailto:emmadsafdar79@gmail.com">
             <span>Direct</span>
@@ -957,6 +1060,42 @@
 
     document.querySelectorAll(".reveal").forEach((element) => {
       observer.observe(element);
+    });
+
+    const terminalElements = document.querySelectorAll("[data-terminal]");
+    const terminalObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const text = element.dataset.terminal;
+        element.removeAttribute("data-terminal");
+        if (prefersReducedMotion) {
+          element.textContent = text;
+        } else {
+          typeText(element, text, 22);
+        }
+        terminalObserver.unobserve(element);
+      });
+    }, { threshold: 0.35 });
+    terminalElements.forEach((element) => terminalObserver.observe(element));
+
+    const navDropdown = document.getElementById("navDropdown");
+    const dropdownButton = navDropdown.querySelector("button");
+    dropdownButton.addEventListener("click", () => {
+      const open = navDropdown.classList.toggle("open");
+      dropdownButton.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", (event) => {
+      if (!navDropdown.contains(event.target)) {
+        navDropdown.classList.remove("open");
+        dropdownButton.setAttribute("aria-expanded", "false");
+      }
+    });
+    navDropdown.querySelectorAll(".dropdown-menu a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navDropdown.classList.remove("open");
+        dropdownButton.setAttribute("aria-expanded", "false");
+      });
     });
   </script>
 </body>
