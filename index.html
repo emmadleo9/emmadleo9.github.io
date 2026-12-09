@@ -1,117 +1,796 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emmad Safdar | KRYV-NEXUS Technologies</title>
-<meta name="description" content="Founder of KRYV-NEXUS Technologies. Indie developer building fast, private tools in Pakistan.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#0a0a0f;color:#e8e8f0;font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
-nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:"Space Grotesk";font-weight:700;letter-spacing:.08em}
-.logo span,.grad{background:linear-gradient(90deg,#a855f7,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav .links{display:flex;gap:22px;font-size:14px;color:#b9b9c9}
-nav .links a:hover{color:#fff}
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative}
-.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#7c3aed55,transparent 65%);top:-120px;right:-120px;filter:blur(20px)}
-.eyebrow{color:#c084fc;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-h1{font-family:"Space Grotesk";font-size:clamp(48px,10vw,96px);line-height:.95;margin:16px 0}
-h2{font-family:"Space Grotesk";font-size:clamp(30px,5vw,44px);margin-bottom:18px}
-.sub{font-size:clamp(18px,3vw,24px);color:#d6d6e6}
-.intro{max-width:640px;color:#a7a7bb;margin:20px 0 32px;font-size:17px}
-.btns{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
-.btn{padding:13px 22px;border-radius:999px;font-weight:600;border:1px solid #ffffff2a}
-.btn.primary{background:linear-gradient(90deg,#9333ea,#2563eb);border:none}
-.btn:hover{transform:translateY(-2px)}
-section{padding:84px 0}
-.about{display:grid;grid-template-columns:1fr 1.2fr;gap:42px;align-items:center}
-.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:1px solid #ffffff1f;background:#15151f}
-.about p{color:#b9b9c9;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:linear-gradient(180deg,#151522,#101018);border:1px solid #ffffff16;border-radius:20px;padding:26px;transition:.25s}
-.card:hover{transform:translateY(-6px);border-color:#a855f788}
-.card .tag{color:#93c5fd;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.card h3{font-family:"Space Grotesk";font-size:23px;margin:10px 0}
-.card p{color:#aaaabd;font-size:15px}
-.pills{display:flex;flex-wrap:wrap;gap:10px}
-.pill{padding:9px 15px;border:1px solid #ffffff22;border-radius:999px;background:#14141f;color:#ddddee;font-size:14px}
-.linkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.linkcard{padding:20px;border-radius:16px;background:#12121c;border:1px solid #ffffff16;text-align:center;font-weight:600}
-.linkcard:hover{border-color:#60a5fa}
-footer{padding:34px 0;border-top:1px solid #ffffff14;color:#8b8ba0;text-align:center;font-size:14px}
-.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
-.reveal.visible{opacity:1;transform:none}
-@media(max-width:760px){nav .links{display:none}.about,.grid,.linkgrid{grid-template-columns:1fr}.hero{padding-top:100px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07100b">
+  <title>Emmad Safdar | Founder of KRYV-NEXUS Technologies</title>
+  <meta name="description" content="Emmad Safdar is an independent developer and founder of KRYV-NEXUS Technologies, building fast, private technology in Islamabad, Pakistan.">
+  <meta name="keywords" content="Emmad Safdar, KRYV-NEXUS, Pakistani developer, WireGuard, privacy research, Kryvnara OS">
+  <meta name="author" content="Emmad Safdar">
+  <meta property="og:title" content="Emmad Safdar | KRYV-NEXUS Technologies">
+  <meta property="og:description" content="Building fast, private tools in Pakistan, for Pakistan.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emmadleo9.github.io">
+  <meta property="og:image" content="https://emmadleo9.github.io/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Emmad Safdar | KRYV-NEXUS Technologies">
+  <meta name="twitter:description" content="Building fast, private tools in Pakistan, for Pakistan.">
+  <meta name="twitter:image" content="https://emmadleo9.github.io/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07100b;
+      --surface: #0d1711;
+      --surface-2: #111d15;
+      --text: #f2f2f7;
+      --muted: #a8b8aa;
+      --line: rgba(145, 255, 175, 0.15);
+      --green: #55ff8b;
+      --green-soft: #b0ffc2;
+      --gradient: linear-gradient(135deg, #39f879, #b0ffc2);
+      --radius: 12px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 82% 7%, rgba(57, 248, 121, 0.09), transparent 24rem),
+        radial-gradient(circle at 8% 48%, rgba(57, 248, 121, 0.045), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.20;
+      background-image:
+        linear-gradient(rgba(145,255,175,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(145,255,175,.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: rgba(57, 248, 121, 0.3); color: #f4fff6; }
+
+    .wrap { width: min(1080px, calc(100% - 44px)); margin-inline: auto; }
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section { padding: 112px 0; }
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--gradient);
+    }
+    h1, h2, h3 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      line-height: 1.08;
+    }
+    h2 { font-size: clamp(36px, 6vw, 58px); letter-spacing: -0.04em; }
+    h3 { letter-spacing: -0.02em; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 68px;
+      background: rgba(7, 16, 11, 0.82);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(18px);
+      transition: border-color 0.25s, background 0.25s;
+    }
+    nav.scrolled {
+      background: rgba(7, 16, 11, 0.95);
+      border-bottom-color: var(--line);
+    }
+    nav .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .logo span { color: var(--green); }
+    .links { display: flex; align-items: center; gap: 26px; }
+    .links a {
+      position: relative;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -8px;
+      height: 2px;
+      background: var(--gradient);
+      transition: right 0.25s;
+    }
+    .links a:hover { color: #fff; }
+    .links a:hover::after { right: 0; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      padding: 118px 0 72px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 560px;
+      height: 560px;
+      right: -180px;
+      top: -150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(57, 248, 121, 0.18), transparent 68%);
+      filter: blur(16px);
+    }
+    .hero-inner { max-width: 930px; }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: #b4c6b7;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .hero-kicker .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px var(--green);
+    }
+    .hero h1 {
+      max-width: 900px;
+      margin-bottom: 24px;
+      font-size: clamp(62px, 12vw, 112px);
+      letter-spacing: -0.075em;
+    }
+    .hero h1::before {
+      content: "$ whoami";
+      display: block;
+      margin-bottom: 16px;
+      color: var(--green);
+      font: 500 14px/1.5 "IBM Plex Mono", monospace;
+      letter-spacing: 0;
+    }
+    .hero h1 span { display: block; }
+    .hero-lead {
+      max-width: 680px;
+      margin-bottom: 34px;
+      color: #c7c7d5;
+      font-size: clamp(18px, 3vw, 24px);
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 34px;
+      color: #9696aa;
+      font-size: 14px;
+    }
+    .hero-meta strong { color: #e0e0ea; font-weight: 600; }
+    .hero-meta span + span::before {
+      content: "/";
+      margin-right: 20px;
+      color: #4c4c5b;
+    }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #ececf4;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .button.primary {
+      border: 0;
+      background: var(--gradient);
+      box-shadow: 0 12px 34px rgba(57, 248, 121, 0.12);
+    }
+    .button:hover {
+      transform: translateY(-3px);
+      border-color: rgba(85, 255, 139, 0.55);
+    }
+    .button.primary:hover { box-shadow: 0 16px 40px rgba(57, 248, 121, 0.2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      align-items: center;
+      gap: 58px;
+    }
+    .portrait {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #101a13;
+      box-shadow: var(--shadow);
+    }
+    .portrait img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: 52% 56%;
+    }
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,15,.56), transparent 42%);
+      pointer-events: none;
+    }
+    .portrait-label {
+      position: absolute;
+      z-index: 2;
+      left: 22px;
+      bottom: 18px;
+      color: #e8e8ef;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .about-copy h2 { margin-bottom: 24px; }
+    .about-copy p {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 38px;
+    }
+    .timeline-item {
+      position: relative;
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(13, 23, 17, 0.78);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gradient);
+    }
+    .timeline-item .step {
+      display: block;
+      margin: 12px 0 26px 18px;
+      color: #829486;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .timeline-item h3 { margin-bottom: 8px; font-size: 18px; }
+    .timeline-item p { color: var(--muted); font-size: 13px; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .project-card {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(15,27,19,.98), rgba(9,18,12,.98));
+      transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+    }
+    .project-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -150px;
+      bottom: -150px;
+      border-radius: 50%;
+      background: rgba(85,255,139,.10);
+      filter: blur(20px);
+      transition: transform 0.35s;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(85,255,139,.42);
+      box-shadow: 0 24px 60px rgba(0,0,0,.26);
+    }
+    .project-card:hover::after { transform: scale(1.35); }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .tag {
+      color: #8dffa9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #b6b6c4;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .project-card h3 { margin-bottom: 14px; font-size: 27px; }
+    .project-card p { color: var(--muted); font-size: 15px; }
+    .project-card .number {
+      margin-top: auto;
+      padding-top: 24px;
+      color: #829486;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+    }
+    .research-lead, .research-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(13,23,17,.86);
+    }
+    .research-lead { padding: 38px; }
+    .research-lead h2 { margin-bottom: 22px; }
+    .research-lead p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .research-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 12px;
+      gap: 12px;
+    }
+    .research-point {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px;
+      background: #0a130d;
+    }
+    .research-point .mark {
+      margin-bottom: auto;
+      color: var(--green);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+    }
+    .research-point h3 { margin-bottom: 7px; font-size: 17px; }
+    .research-point p { color: #9d9dae; font-size: 13px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+    .skill {
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(13,23,17,.78);
+      color: #d0d0dc;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .skill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(85,255,139,.42);
+      color: #fff;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .link-card {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(13,23,17,.82);
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .link-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(85,255,139,.42);
+    }
+    .link-card span:first-child {
+      color: #829486;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .link-card strong { font-family: "IBM Plex Mono", monospace; font-size: 15px; }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      color: #858596;
+      font-size: 13px;
+    }
+    footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    footer a:hover { color: #fff; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.72s ease, transform 0.72s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 900px) {
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .project-card:last-child { grid-column: 1 / -1; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .portrait { min-height: 420px; }
+      .portrait img { height: 420px; }
+      .research-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, 1080px); }
+      .section { padding: 82px 0; }
+      .links { gap: 16px; }
+      .links a:nth-child(2), .links a:nth-child(3), .links a:nth-child(4) { display: none; }
+      .hero { min-height: 760px; padding-top: 110px; }
+      .hero h1 { font-size: clamp(52px, 17vw, 82px); }
+      .hero-lead { font-size: 18px; }
+      .hero-meta span + span::before { display: none; }
+      .hero-meta span + span { width: 100%; }
+      .portrait { min-height: 380px; }
+      .portrait img { height: 380px; }
+      .project-grid, .timeline { grid-template-columns: 1fr; }
+      .project-card:last-child { grid-column: auto; }
+      .timeline-item { min-height: 160px; }
+      .research-panel { grid-template-columns: 1fr; }
+      .research-lead { padding: 26px; }
+      .link-grid { grid-template-columns: 1fr 1fr; }
+      footer .wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
-<nav><div class="wrap">
-<a class="logo" href="#">KRYV<span>-NEXUS</span></a>
-<div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#links">Links</a></div>
-</div></nav>
+  <nav id="nav" aria-label="Primary navigation">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="KRYV-NEXUS home">KRYV<span>-NEXUS</span></a>
+      <div class="links">
+        <a href="#story">Story</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-<header class="hero"><div class="wrap reveal">
-<p class="eyebrow">Emmad Safdar · Islamabad, Pakistan</p>
-<h1>KRYV<span class="grad">-NEXUS</span></h1>
-<p class="sub">Founder &amp; Owner of KRYV-NEXUS Technologies</p>
-<p class="intro">Indie developer. One-man company. I design, code, test, and launch everything myself, building fast, private tools made in Pakistan, for Pakistan.</p>
-<div class="btns">
-<a class="btn primary" href="#projects">View Projects</a>
-<!-- https://github.com/emmadleo9 -->
-<a class="btn" href="https://github.com/emmadleo9" target="_blank">GitHub</a>
-</div>
-</div></header>
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-inner reveal">
+        <p class="hero-kicker"><span class="dot"></span> Independent technology studio</p>
+        <h1>Emmad <span class="gradient-text">Safdar</span></h1>
+        <p class="hero-lead">Founder &amp; Owner of <strong>KRYV-NEXUS Technologies</strong>. I design, code, test, and launch fast, private tools from Pakistan.</p>
+        <div class="hero-meta">
+          <span><strong>Islamabad / Rawalpindi</strong></span>
+          <span>Bahria Town Phase 1</span>
+          <span>Pakistan</span>
+        </div>
+        <div class="buttons">
+          <a class="button primary" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/emmadleo9" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
 
-<section id="about"><div class="wrap about reveal">
-<!-- REPlace picture as profile.jpg -->
-<img src="profile.jpg" alt="Emmad Safdar">
-<div>
-<h2>About Me</h2>
-<p>I'm an indie developer building my own tech company from scratch, KRYV-NEXUS Technologies.</p>
-<p>I started as a one-man company. I design, I code, I test, I launch, everything myself.</p>
-<p>My goal is to build products that are fast, private, and made in Pakistan, for Pakistan.</p>
-</div>
-</div></section>
+    <section class="section" id="story">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">My Story</p>
+          <h2>Building from <span class="gradient-text">the first line.</span></h2>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <span class="step">01 · Start</span>
+            <h3>One-man company</h3>
+            <p>I began KRYV-NEXUS by taking responsibility for the complete process: design, code, testing, and launch.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="step">02 · Build</span>
+            <h3>KRYV-NEXUS VPN</h3>
+            <p>Building a WireGuard-based VPN for speed, security, and practical everyday use.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="step">03 · Explore</span>
+            <h3>Privacy research</h3>
+            <p>Studying how network identity extends beyond an IP address and which safeguards genuinely protect users.</p>
+          </article>
+          <article class="timeline-item">
+            <span class="step">04 · Next</span>
+            <h3>Research &amp; systems</h3>
+            <p>Advancing Kryvnara OS and developing a foundation for original privacy research to publish in the future.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="projects"><div class="wrap reveal">
-<h2>Projects</h2>
-<div class="grid">
-<article class="card"><p class="tag">VPN · WireGuard</p><h3>KRYV-NEXUS VPN</h3><p>Fast, secure VPN built on WireGuard. Designed for speed, privacy and everyday use.</p></article>
-<article class="card"><p class="tag">Operating System</p><h3>Kryvnara OS</h3><p>Experimental privacy-focused operating system concept.</p></article>
-<article class="card"><p class="tag">Research</p><h3>Privacy Network Research</h3><p>Research on VPN limitations, DNS leaks, device fingerprinting, and volunteer mesh networks.</p></article>
-</div>
-</div></section>
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <figure class="portrait reveal">
+          <img src="profile.jpg" alt="Emmad Safdar outdoors near a stream and rocks">
+          <figcaption class="portrait-label">Emmad Safdar · Islamabad</figcaption>
+        </figure>
+        <div class="about-copy reveal">
+          <p class="eyebrow">About Me</p>
+          <h2>Founder by work. <span class="gradient-text">Builder by nature.</span></h2>
+          <p>I am Emmad Safdar, founder and owner of KRYV-NEXUS Technologies.</p>
+          <p>I work as an indie developer and one-man company. That means I move from an idea to the interface, the implementation, and the final test without hiding behind a big team.</p>
+          <p>My goal is direct: make technology fast, private, understandable, and useful. The work is made in Pakistan, for Pakistan, while aiming beyond our borders.</p>
+        </div>
+      </div>
+    </section>
 
-<section id="skills"><div class="wrap reveal">
-<h2>Skills</h2>
-<div class="pills">
-<span class="pill">VPN &amp; Networking</span><span class="pill">WireGuard Configuration</span><span class="pill">App Development</span><span class="pill">UI / Product Design</span><span class="pill">Cybersecurity</span><span class="pill">Operating Systems</span>
-</div>
-</div></section>
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Things I am <span class="gradient-text">building.</span></h2>
+        </div>
+        <div class="project-grid reveal">
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="tag">VPN · WireGuard</span>
+              <span class="status">In Development</span>
+            </div>
+            <h3>KRYV-NEXUS VPN</h3>
+            <p>A fast, secure VPN focused on practical privacy. Built around WireGuard for low overhead, strong performance, and everyday use.</p>
+            <span class="number">PROJECT 01</span>
+          </article>
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="tag">Operating System</span>
+              <span class="status">Concept</span>
+            </div>
+            <h3>Kryvnara OS</h3>
+            <p>An experimental privacy-focused operating system concept exploring a more intentional, controlled computing environment.</p>
+            <span class="number">PROJECT 02</span>
+          </article>
+          <article class="project-card">
+            <div class="project-meta">
+              <span class="tag">Privacy Research</span>
+              <span class="status">Research</span>
+            </div>
+            <h3>Privacy Network Research</h3>
+            <p>Original research into whether a VPN alone protects identity, and how distributed volunteer networks might improve network resilience and privacy.</p>
+            <span class="number">PROJECT 03</span>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="links"><div class="wrap reveal">
-<h2>Links</h2>
-<div class="linkgrid">
-<!-- REPLACE: # with your real ORCID, LinkedIn, and email links -->
-<a class="linkcard" href="https://github.com/emmadleo9" target="_blank">GitHub</a>
-<a class="linkcard" href="#" target="_blank">ORCID</a>
-<a class="linkcard" href="#" target="_blank">LinkedIn</a>
-<a class="linkcard" href="mailto:your-email@example.com">Email</a>
-</div>
-</div></section>
+    <section class="section" id="research">
+      <div class="wrap research-grid">
+        <div class="research-lead reveal">
+          <p class="eyebrow">Research Direction</p>
+          <h2>Privacy is more than <span class="gradient-text">an IP address.</span></h2>
+          <p>Changing an IP address may improve location privacy, but it does not automatically stop every form of exposure. DNS requests, device fingerprints, time zone settings, mobile identifiers, and network behavior can still reveal useful context.</p>
+          <p style="margin-top:16px">I am researching whether volunteer mesh and residential networks could distribute traffic responsibly, while keeping clear limits around identity, consent, legal accountability, and network safety.</p>
+        </div>
+        <div class="research-panel reveal">
+          <article class="research-point">
+            <span class="mark">01</span>
+            <h3>Beyond VPNs</h3>
+            <p>Examining DNS leaks and fingerprinting that may remain after a tunnel is established.</p>
+          </article>
+          <article class="research-point">
+            <span class="mark">02</span>
+            <h3>Volunteer networks</h3>
+            <p>Studying shared-bandwidth models similar to community relay networks.</p>
+          </article>
+          <article class="research-point">
+            <span class="mark">03</span>
+            <h3>MAC vs. IMEI</h3>
+            <p>MAC addresses are local link identifiers and do not leave the local router; IMEI sharing presents serious tracking and legal risk.</p>
+          </article>
+          <article class="research-point">
+            <span class="mark">04</span>
+            <h3>Responsible systems</h3>
+            <p>Privacy work should improve protection without pretending that unsafe identifier sharing is a solution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<footer>© 2026 KRYV-NEXUS Technologies. All rights reserved.<br>Built by Emmad Safdar</footer>
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Skills &amp; <span class="gradient-text">focus.</span></h2>
+        </div>
+        <div class="skills reveal">
+          <span class="skill">VPN &amp; Networking</span>
+          <span class="skill">WireGuard</span>
+          <span class="skill">App Development</span>
+          <span class="skill">UI / Product Design</span>
+          <span class="skill">Cybersecurity</span>
+          <span class="skill">Operating Systems</span>
+          <span class="skill">Privacy Research</span>
+        </div>
+      </div>
+    </section>
 
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script>
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Links</p>
+          <h2>Find me <span class="gradient-text">online.</span></h2>
+        </div>
+        <div class="link-grid reveal">
+          <a class="link-card" href="https://github.com/emmadleo9" target="_blank" rel="noopener">
+            <span>Code</span>
+            <strong>GitHub ↗</strong>
+          </a>
+          <a class="link-card" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener">
+            <span>Research</span>
+            <strong>ORCID ↗</strong>
+          </a>
+          <!-- REPLACE WITH YOUR REAL LINKEDIN URL -->
+          <a class="link-card" href="#" aria-label="LinkedIn profile - replace this placeholder URL">
+            <span>Professional · Placeholder</span>
+            <strong>LinkedIn ↗</strong>
+          </a>
+          <a class="link-card" href="mailto:emmadsafdar79@gmail.com">
+            <span>Direct</span>
+            <strong>Email ↗</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 KRYV-NEXUS Technologies. All rights reserved.</p>
+      <p>Built by <a href="https://github.com/emmadleo9" target="_blank" rel="noopener">Emmad Safdar</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+
+    const updateNav = () => {
+      nav.classList.toggle("scrolled", window.scrollY > 18);
+    };
+
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
 </body>
 </html>
