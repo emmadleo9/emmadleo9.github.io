@@ -354,11 +354,16 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: #000000;
+      overflow-y: auto;
+      background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("images/matrix-rain.gif") center / cover no-repeat #000000;
       transition: opacity 0.6s ease;
     }
     #bootOverlay.boot-done { opacity: 0; pointer-events: none; }
     .boot-box { width: min(560px, 100%); text-align: center; }
+    .boot-loop-img { display: block; width: 160px; height: 160px; margin: 0 auto 22px; object-fit: cover; }
+    @media (max-width: 600px) {
+      .boot-loop-img { width: 130px; height: 130px; }
+    }
     .boot-logo {
       margin: 0;
       color: #00ff88;
@@ -679,6 +684,7 @@
 <body class="boot-locked">
   <div id="bootOverlay" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
     <div class="boot-box">
+      <img class="boot-loop-img" src="images/boot-loop.gif" width="220" height="220" alt="" aria-hidden="true" fetchpriority="high">
       <p class="boot-logo" id="bootTitle">KRYV-NEXUS</p>
       <div class="boot-text" aria-hidden="true">
         <p>emmad@kryv-nexus:~$ ./boot --portfolio</p>
