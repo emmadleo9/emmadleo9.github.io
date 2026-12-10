@@ -695,6 +695,7 @@
         <p>emmad@kryv-nexus:~$ ./boot --portfolio</p>
         <p>loading modules .................... <span class="boot-ok">OK</span></p>
         <p>loading offline audio .............. <span class="boot-ok">OK</span></p>
+        <p id="bootWelcome">&gt; welcome, GUEST</p>
         <p>press INITIALIZE to continue<span class="boot-cursor">_</span></p>
       </div>
       <button id="initBtn" type="button">[ INITIALIZE ]</button>
@@ -731,6 +732,10 @@
           <div class="terminal-titlebar">
             <span class="terminal-lights" aria-hidden="true"><span></span><span></span><span></span></span>
             <span>emmad@kryv-nexus: ~</span>
+            <span class="visitor-wrap">
+              <span class="visitor-badge" id="visitorBadge">GUEST</span>
+              <span class="visitor-note">We count boots, not people. No IP stored.</span>
+            </span>
           </div>
           <div class="terminal-body">
             <img class="hero-banner" src="images/hero-banner.gif" width="640" height="272" alt="Emmad Safdar — KRYV-NEXUS Technologies" loading="lazy" decoding="async">
@@ -1115,6 +1120,55 @@
   <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
   <script>
+    const VISITOR_API = "https://kryv-visitor.emmadsafdar79.workers.dev/boot";
+    const bootWelcome = document.getElementById("bootWelcome");
+    const visitorBadge = document.getElementById("visitorBadge");
+    const formatVisitorId = (value) => {
+      const numericId = Number(value);
+      if (value === null || value === "" || !Number.isFinite(numericId) || numericId < 0) return null;
+      return String(Math.trunc(numericId)).padStart(4, "0");
+    };
+    const showVisitorBadge = (formattedId) => {
+      if (visitorBadge) visitorBadge.textContent = formattedId ? `USER #${formattedId}` : "GUEST";
+    };
+    let storedVisitorId = null;
+    try {
+      storedVisitorId = formatVisitorId(localStorage.getItem("kryv_visitor_id"));
+    } catch (storageError) {
+      storedVisitorId = null;
+    }
+    if (storedVisitorId) {
+      bootWelcome.textContent = `> welcome back, USER #${storedVisitorId}`;
+      showVisitorBadge(storedVisitorId);
+    } else {
+      showVisitorBadge(null);
+      const visitorController = new AbortController();
+      const visitorTimeout = window.setTimeout(() => visitorController.abort(), 1500);
+      fetch(VISITOR_API, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        signal: visitorController.signal,
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error(`Visitor API responded ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          const formattedId = formatVisitorId(data ? data.id : null);
+          if (!formattedId) throw new Error("Visitor API returned no valid id");
+          try {
+            localStorage.setItem("kryv_visitor_id", String(Math.trunc(Number(data.id))));
+          } catch (storageError) {}
+          bootWelcome.textContent = `> welcome, USER #${formattedId} to Emmad Safdar portfolio`;
+          showVisitorBadge(formattedId);
+        })
+        .catch(() => {
+          bootWelcome.textContent = "> welcome, GUEST";
+          showVisitorBadge(null);
+        })
+        .finally(() => window.clearTimeout(visitorTimeout));
+    }
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const typedName = document.getElementById("typedName");
     const typedIntro = document.getElementById("typedIntro");
