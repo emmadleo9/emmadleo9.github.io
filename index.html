@@ -561,7 +561,7 @@
             <a href="#capabilities">06 · Capabilities</a>
             <a href="#foundation">07 · Foundation</a>
             <a href="#links">08 · Links</a>
-            <a href="#github">09 · GitHub activity</a>
+            <a href="#github">09 · KRYV-NEXUS GitHub</a>
           </div>
         </div>
       </div>
@@ -711,11 +711,11 @@
             <h3>Kryvnara OS</h3>
             <p>An experimental privacy-focused operating system concept exploring a more intentional, controlled computing environment.</p>
             <div class="stack-tags">
-              <span class="stack-tag">Linux</span>
-              <span class="stack-tag">OS Concepts</span>
-              <span class="stack-tag">Privacy-first Design</span>
+              <span class="stack-tag">TypeScript</span>
+              <span class="stack-tag">OSINT Command OS</span>
+              <span class="stack-tag">HUD System</span>
             </div>
-            <a class="project-link" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">Follow on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
+            <a class="project-link" href="https://github.com/emmadleo9/Krynara-OS" target="_blank" rel="noopener noreferrer">View on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
             <span class="project-number">PROJECT 02</span>
           </article>
           <article class="project-card reveal">
@@ -896,11 +896,11 @@
     <section class="section" id="github">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">— GitHub Activity</p>
-          <h2>Latest from GitHub.</h2>
+          <p class="eyebrow">— GitHub · KRYV-NEXUS only</p>
+          <h2>KRYV-NEXUS repositories.</h2>
         </div>
         <div class="github-grid" id="githubGrid">
-          <p class="github-fallback">Loading latest repositories… see them directly on <a href="https://github.com/emmadleo9?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+          <p class="github-fallback">Loading KRYV-NEXUS repositories… see Kryvnox-VPN directly on <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
         </div>
       </div>
     </section>
@@ -1158,7 +1158,7 @@
       const controller = "AbortController" in window ? new AbortController() : null;
       const timeoutId = controller ? window.setTimeout(() => controller.abort(), 8000) : null;
       const fetchOptions = controller ? { signal: controller.signal } : undefined;
-      fetch("https://api.github.com/users/emmadleo9/repos?sort=pushed&per_page=6", fetchOptions)
+      fetch("https://api.github.com/users/emmadleo9/repos?sort=pushed&per_page=100", fetchOptions)
         .then((response) => {
           if (timeoutId) window.clearTimeout(timeoutId);
           if (!response.ok) throw new Error(`GitHub API responded ${response.status}`);
@@ -1166,15 +1166,26 @@
         })
         .then((repos) => {
           if (!Array.isArray(repos) || repos.length === 0) throw new Error("No repositories returned");
+          const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "emmadleo9.github.io"];
+          const kryvnexusRepos = repos.filter((repo) => {
+            if (repo.fork) return false;
+            const repoName = String(repo.name || "").toLowerCase();
+            const haystack = `${repoName} ${repo.description || ""}`.toLowerCase();
+            return kryvnexusAllowlist.includes(repoName) || haystack.includes("kryv") || haystack.includes("nexus");
+          });
+          if (kryvnexusRepos.length === 0) {
+            githubGrid.innerHTML = '<p class="github-fallback">No public KRYV-NEXUS repositories found yet — see Kryvnox-VPN on <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
+            return;
+          }
           githubGrid.textContent = "";
-          repos.slice(0, 6).forEach((repo) => {
+          kryvnexusRepos.slice(0, 6).forEach((repo) => {
             const card = document.createElement("article");
             card.className = "project-card repo-card reveal visible";
             const meta = document.createElement("div");
             meta.className = "project-meta";
             const type = document.createElement("span");
             type.className = "project-type";
-            type.textContent = repo.fork ? "Fork" : "Repository";
+            type.textContent = "KRYV-NEXUS";
             const language = document.createElement("span");
             language.className = "project-type";
             language.textContent = repo.language || "";
@@ -1214,7 +1225,7 @@
         })
         .catch(() => {
           if (timeoutId) window.clearTimeout(timeoutId);
-          githubGrid.innerHTML = '<p class="github-fallback">Could not load live activity right now — see my repositories on <a href="https://github.com/emmadleo9?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
+          githubGrid.innerHTML = '<p class="github-fallback">Could not load live activity right now — see Kryvnox-VPN on <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
         });
     }
   </script>
