@@ -143,6 +143,34 @@
     .button:hover { background: #0c1a10; }
     .button.primary { background: #0b1c11; }
     .button.primary:hover { background: #102719; }
+    .external-arrow {
+      position: relative;
+      display: inline-block;
+      width: 0.8em;
+      height: 0.8em;
+      margin-left: 0.1em;
+      color: var(--bright-green);
+    }
+    .external-arrow::before, .external-arrow::after {
+      position: absolute;
+      content: "";
+    }
+    .external-arrow::before {
+      top: 0.05em;
+      right: 0.05em;
+      width: 0.42em;
+      height: 0.42em;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+    }
+    .external-arrow::after {
+      top: 0.12em;
+      left: 0;
+      width: 0.68em;
+      border-top: 1px solid currentColor;
+      transform: rotate(-45deg);
+      transform-origin: center;
+    }
 
     .section { padding: 92px 0; }
     .section-heading { max-width: 760px; margin-bottom: 32px; }
@@ -301,8 +329,8 @@
               <span>Pakistan</span>
             </div>
             <div class="buttons">
-              <a class="button primary" href="#projects">View Projects ↗&#xfe0e;</a>
-              <a class="button" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">GitHub ↗&#xfe0e;</a>
+              <a class="button primary" href="#projects">View Projects <span class="external-arrow" aria-hidden="true"></span></a>
+              <a class="button" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">GitHub <span class="external-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
         </div>
@@ -453,19 +481,19 @@
         <div class="link-grid reveal">
           <a class="link-card" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">
             <span class="link-category">Code</span>
-            <strong>GitHub ↗&#xfe0e;</strong>
+            <strong>GitHub <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
           <a class="link-card" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">
             <span class="link-category">Research</span>
-            <strong>ORCID ↗&#xfe0e;</strong>
+            <strong>ORCID <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
           <a class="link-card" href="https://www.linkedin.com/in/emmad-safdar-a907b42a6" target="_blank" rel="noopener noreferrer">
             <span class="link-category">Professional</span>
-            <strong>LinkedIn ↗&#xfe0e;</strong>
+            <strong>LinkedIn <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
           <a class="link-card" href="mailto:emmadsafdar79@gmail.com">
             <span class="link-category">Direct</span>
-            <strong>Email ↗&#xfe0e;</strong>
+            <strong>Email <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
         </div>
       </div>
