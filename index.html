@@ -1396,6 +1396,158 @@
           githubGrid.innerHTML = '<p class="github-fallback">Could not load live activity right now — see Kryvnox-VPN on <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
         });
     }
+
+    const TRACKS = [
+      { title: "John Wick Mode", artist: "Le Castle Vania", src: "music/john-wick.mp3", cover: "images/john-wick.webp" },
+      { title: "The Forest Spirit", artist: "Vexento", src: "music/forest-spirit.mp3", cover: "images/forest-spirit.jpg" },
+      { title: "Spectre", artist: "Alan Walker", src: "music/spectre.mp3", cover: "images/spectre.jpg" },
+      { title: "Mortals", artist: "Warriyo", src: "music/mortals.mp3", cover: "images/mortals.jpg" },
+      { title: "Star Walkin", artist: "Lil Nas X", src: "music/star-walkin.mp3", cover: "images/star-walkin.jpg" },
+    ];
+    const audioPlayer = document.getElementById("audioPlayer");
+    const playerCover = document.getElementById("playerCover");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerArtist = document.getElementById("playerArtist");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressBar = document.getElementById("progressBar");
+    const volumeBar = document.getElementById("volumeBar");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("durationTime");
+    const playlistEl = document.getElementById("playlist");
+    const offlinePlayer = document.getElementById("offlinePlayer");
+    const playerToggle = document.getElementById("playerToggle");
+    const playlistButtons = [];
+    let currentTrack = 0;
+    let isSeeking = false;
+
+    const formatTime = (seconds) => {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const minutes = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${minutes}:${String(secs).padStart(2, "0")}`;
+    };
+
+    const updatePlayIcon = () => {
+      playBtn.textContent = audioPlayer.paused ? "▶" : "❚❚";
+    };
+
+    const loadTrack = (index, autoplay) => {
+      currentTrack = (index + TRACKS.length) % TRACKS.length;
+      const track = TRACKS[currentTrack];
+      audioPlayer.src = track.src;
+      playerCover.src = track.cover;
+      playerCover.alt = `${track.title} cover`;
+      playerTitle.textContent = track.title;
+      playerArtist.textContent = track.artist;
+      progressBar.value = "0";
+      currentTimeEl.textContent = "0:00";
+      durationEl.textContent = "0:00";
+      playlistButtons.forEach((button, i) => {
+        button.classList.toggle("active", i === currentTrack);
+        if (i === currentTrack) {
+          button.setAttribute("aria-current", "true");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+      audioPlayer.load();
+      if (autoplay) audioPlayer.play().catch(() => {});
+      updatePlayIcon();
+    };
+
+    TRACKS.forEach((track, index) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `Play ${track.title} by ${track.artist}`);
+      const cover = document.createElement("img");
+      cover.src = track.cover;
+      cover.alt = "";
+      cover.width = 200;
+      cover.height = 200;
+      cover.loading = "lazy";
+      const meta = document.createElement("span");
+      meta.className = "pl-meta";
+      const title = document.createElement("strong");
+      title.textContent = track.title;
+      const artist = document.createElement("span");
+      artist.textContent = track.artist;
+      meta.append(title, artist);
+      button.append(cover, meta);
+      button.addEventListener("click", () => loadTrack(index, true));
+      item.appendChild(button);
+      playlistEl.appendChild(item);
+      playlistButtons.push(button);
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play().catch(() => {});
+      } else {
+        audioPlayer.pause();
+      }
+    });
+    nextBtn.addEventListener("click", () => loadTrack(currentTrack + 1, true));
+    prevBtn.addEventListener("click", () => {
+      if (audioPlayer.currentTime > 3) {
+        audioPlayer.currentTime = 0;
+        audioPlayer.play().catch(() => {});
+      } else {
+        loadTrack(currentTrack - 1, true);
+      }
+    });
+    audioPlayer.addEventListener("ended", () => loadTrack(currentTrack + 1, true));
+    audioPlayer.addEventListener("play", updatePlayIcon);
+    audioPlayer.addEventListener("pause", updatePlayIcon);
+    audioPlayer.addEventListener("error", updatePlayIcon);
+    audioPlayer.addEventListener("loadedmetadata", () => {
+      durationEl.textContent = formatTime(audioPlayer.duration);
+    });
+    audioPlayer.addEventListener("timeupdate", () => {
+      if (isSeeking) return;
+      currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+      if (audioPlayer.duration) {
+        progressBar.value = String(Math.round((audioPlayer.currentTime / audioPlayer.duration) * 1000));
+      }
+    });
+    progressBar.addEventListener("input", () => {
+      if (!audioPlayer.duration) return;
+      isSeeking = true;
+      audioPlayer.currentTime = (Number(progressBar.value) / 1000) * audioPlayer.duration;
+      currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+    });
+    progressBar.addEventListener("change", () => { isSeeking = false; });
+    volumeBar.addEventListener("input", () => {
+      audioPlayer.volume = Number(volumeBar.value) / 100;
+    });
+
+    const setPlayerCollapsed = (collapsed) => {
+      offlinePlayer.classList.toggle("collapsed", collapsed);
+      playerToggle.setAttribute("aria-expanded", String(!collapsed));
+      playerToggle.setAttribute("aria-label", collapsed ? "Expand player" : "Collapse player");
+      playerToggle.textContent = collapsed ? "⌃" : "⌄";
+    };
+    playerToggle.addEventListener("click", () => {
+      setPlayerCollapsed(!offlinePlayer.classList.contains("collapsed"));
+    });
+    if (window.matchMedia("(max-width: 600px)").matches) setPlayerCollapsed(true);
+
+    audioPlayer.volume = Number(volumeBar.value) / 100;
+    loadTrack(0, false);
+
+    const bootOverlay = document.getElementById("bootOverlay");
+    const initBtn = document.getElementById("initBtn");
+    initBtn.addEventListener("click", () => {
+      initBtn.disabled = true;
+      audioPlayer.play().catch(() => {});
+      window.setTimeout(() => {
+        bootOverlay.classList.add("boot-done");
+        document.body.classList.remove("boot-locked");
+        window.setTimeout(() => bootOverlay.remove(), 700);
+      }, 1500);
+    });
   </script>
 </body>
 </html>
