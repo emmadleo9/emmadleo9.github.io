@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07100b">
-  <title>Emmad Safdar | Founder of KRYV-NEXUS Technologies</title>
-  <meta name="description" content="Emmad Safdar is an independent developer and founder of KRYV-NEXUS Technologies, building fast, private technology in Islamabad, Pakistan.">
-  <meta name="keywords" content="Emmad Safdar, KRYV-NEXUS, Pakistani developer, WireGuard, privacy research, Kryvnara OS">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>Emmad Safdar | KRYV-NEXUS Technologies</title>
+  <meta name="description" content="Emmad Safdar, founder and owner of KRYV-NEXUS Technologies, building fast, private tools from Pakistan.">
   <meta name="author" content="Emmad Safdar">
   <meta property="og:title" content="Emmad Safdar | KRYV-NEXUS Technologies">
   <meta property="og:description" content="Building fast, private tools in Pakistan, for Pakistan.">
@@ -19,793 +18,292 @@
   <meta name="twitter:image" content="https://emmadleo9.github.io/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07100b;
-      --surface: #0d1711;
-      --surface-2: #111d15;
-      --text: #f2f2f7;
-      --muted: #a8b8aa;
-      --line: rgba(145, 255, 175, 0.15);
-      --green: #55ff8b;
-      --green-soft: #b0ffc2;
-      --gradient: linear-gradient(135deg, #39f879, #b0ffc2);
-      --radius: 12px;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      color-scheme: dark;
+      --background: #050505;
+      --surface: #080a08;
+      --green: #4ade80;
+      --bright-green: #22ff88;
+      --text: #d3ded5;
+      --muted: #a4b5a8;
+      --border: #245436;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
-      min-height: 100vh;
+      min-width: 320px;
+      margin: 0;
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 82% 7%, rgba(57, 248, 121, 0.09), transparent 24rem),
-        radial-gradient(circle at 8% 48%, rgba(57, 248, 121, 0.045), transparent 28rem),
-        var(--bg);
+      background: var(--background);
       color: var(--text);
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.20;
-      background-image:
-        linear-gradient(rgba(145,255,175,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(145,255,175,.025) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: linear-gradient(to bottom, black, transparent 82%);
+      font-size: 15px;
+      line-height: 1.7;
     }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    ::selection { background: rgba(57, 248, 121, 0.3); color: #f4fff6; }
+    a:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 4px; }
+    ::selection { background: var(--green); color: var(--background); }
 
-    .wrap { width: min(1080px, calc(100% - 44px)); margin-inline: auto; }
-    .gradient-text {
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .section { padding: 112px 0; }
-    .section-heading {
-      max-width: 720px;
-      margin-bottom: 38px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 12px;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-family: "IBM Plex Mono", monospace;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: var(--gradient);
-    }
-    h1, h2, h3 {
-      font-family: "Space Grotesk", Inter, sans-serif;
-      line-height: 1.08;
-    }
-    h2 { font-size: clamp(36px, 6vw, 58px); letter-spacing: -0.04em; }
-    h3 { letter-spacing: -0.02em; }
-
-    nav {
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      height: 68px;
-      background: rgba(7, 16, 11, 0.82);
-      border-bottom: 1px solid transparent;
-      backdrop-filter: blur(18px);
-      transition: border-color 0.25s, background 0.25s;
+      z-index: 10;
+      inset: 0 0 auto;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 5, 5, 0.96);
     }
-    nav.scrolled {
-      background: rgba(7, 16, 11, 0.95);
-      border-bottom-color: var(--line);
-    }
-    nav .wrap {
-      height: 100%;
+    .site-header .wrap {
       display: flex;
+      height: 100%;
       align-items: center;
       justify-content: space-between;
     }
-    .logo {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-    .logo span { color: var(--green); }
-    .links { display: flex; align-items: center; gap: 26px; }
-    .links > a,
-    .dropdown > button {
-      position: relative;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      transition: color 0.2s;
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .links > a::after,
-    .dropdown > button::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 100%;
-      bottom: -8px;
-      height: 2px;
-      background: var(--gradient);
-      transition: right 0.25s;
-    }
-    .links > a:hover,
-    .dropdown > button:hover { color: #fff; }
-    .links > a:hover::after,
-    .dropdown > button:hover::after { right: 0; }
-    .dropdown { position: relative; }
-    .dropdown-menu {
-      position: absolute;
-      top: calc(100% + 18px);
-      right: -16px;
-      min-width: 220px;
-      display: grid;
-      gap: 2px;
-      padding: 8px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(2, 4, 3, 0.98);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-8px);
-      transition: 0.18s ease;
-    }
-    .dropdown.open .dropdown-menu,
-    .dropdown:hover .dropdown-menu,
-    .dropdown:focus-within .dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .dropdown-menu a {
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .dropdown-menu a:hover { color: #fff; background: rgba(85, 255, 139, 0.08); }
+    .logo { color: var(--bright-green); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; }
+    .story-link { color: var(--text); font-size: 13px; }
+    .story-link:hover, footer a:hover { color: var(--bright-green); }
 
     .hero {
-      min-height: 100vh;
       display: flex;
+      min-height: 100svh;
       align-items: center;
-      position: relative;
-      isolation: isolate;
-      padding: 118px 0 72px;
+      padding: 92px 0 48px;
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 560px;
-      height: 560px;
-      right: -180px;
-      top: -150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(57, 248, 121, 0.18), transparent 68%);
-      filter: blur(16px);
-    }
-    .hero-inner { max-width: 930px; }
-    .hero-kicker {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      color: #b4c6b7;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-family: "IBM Plex Mono", monospace;
-    }
-    .hero-kicker .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 18px var(--green);
-    }
-    .hero h1 {
-      max-width: 900px;
-      margin-bottom: 24px;
-      font-size: clamp(62px, 12vw, 112px);
-      letter-spacing: -0.075em;
-    }
-    .hero h1::before {
-      content: "$ whoami";
-      display: block;
-      margin-bottom: 16px;
-      color: var(--green);
-      font: 500 14px/1.5 "IBM Plex Mono", monospace;
-      letter-spacing: 0;
-    }
-    .hero h1 span { display: block; }
-    .hero-lead {
-      max-width: 680px;
-      margin-bottom: 34px;
-      color: #c7c7d5;
-      font-size: clamp(18px, 3vw, 24px);
-    }
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      margin-bottom: 34px;
-      color: #9696aa;
-      font-size: 14px;
-    }
-    .hero-meta strong { color: #e0e0ea; font-weight: 600; }
-    .hero-meta span + span::before {
-      content: "/";
-      margin-right: 20px;
-      color: #4c4c5b;
-    }
-    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-    .button {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 11px 20px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #ececf4;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
-    }
-    .button.primary {
-      border: 0;
-      background: var(--gradient);
-      box-shadow: 0 12px 34px rgba(57, 248, 121, 0.12);
-    }
-    .button:hover {
-      transform: translateY(-3px);
-      border-color: rgba(85, 255, 139, 0.55);
-    }
-    .button.primary:hover { box-shadow: 0 16px 40px rgba(57, 248, 121, 0.2); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-      align-items: center;
-      gap: 58px;
-    }
-    .portrait {
-      position: relative;
-      overflow: hidden;
-      min-height: 520px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #101a13;
-      box-shadow: var(--shadow);
-    }
-    .portrait img {
-      width: 100%;
-      height: 520px;
-      object-fit: cover;
-      object-position: 52% 56%;
-    }
-    .portrait::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10,10,15,.56), transparent 42%);
-      pointer-events: none;
-    }
-    .portrait-label {
-      position: absolute;
-      z-index: 2;
-      left: 22px;
-      bottom: 18px;
-      color: #e8e8ef;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-    .about-copy h2 { margin-bottom: 24px; }
-    .about-copy p {
-      margin-bottom: 16px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-    .about-copy p:last-child { margin-bottom: 0; }
-
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 38px;
-    }
-    .timeline-item {
-      position: relative;
-      min-height: 190px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(13, 23, 17, 0.78);
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: 22px;
-      top: 18px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gradient);
-    }
-    .timeline-item .step {
-      display: block;
-      margin: 12px 0 26px 18px;
-      color: #829486;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-family: "IBM Plex Mono", monospace;
-    }
-    .timeline-item h3 { margin-bottom: 8px; font-size: 18px; }
-    .timeline-item p { color: var(--muted); font-size: 13px; }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .project-card {
-      position: relative;
-      min-height: 310px;
-      display: flex;
-      flex-direction: column;
-      padding: 28px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(15,27,19,.98), rgba(9,18,12,.98));
-      transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
-    }
-    .project-card::after {
-      content: "";
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      right: -150px;
-      bottom: -150px;
-      border-radius: 50%;
-      background: rgba(85,255,139,.10);
-      filter: blur(20px);
-      transition: transform 0.35s;
-    }
-    .project-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(85,255,139,.42);
-      box-shadow: 0 24px 60px rgba(0,0,0,.26);
-    }
-    .project-card:hover::after { transform: scale(1.35); }
-    .project-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 44px;
-    }
-    .tag {
-      color: #8dffa9;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #b6b6c4;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .status::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .project-card h3 { margin-bottom: 14px; font-size: 27px; }
-    .project-card p { color: var(--muted); font-size: 15px; }
-    .project-card .number {
-      margin-top: auto;
-      padding-top: 24px;
-      color: #829486;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
-    }
-
-    .research-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 18px;
-    }
-    .research-lead, .research-panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(13,23,17,.86);
-    }
-    .research-lead { padding: 38px; }
-    .research-lead h2 { margin-bottom: 22px; }
-    .research-lead p {
-      color: var(--muted);
-      font-size: 17px;
-    }
-    .research-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 12px;
-      gap: 12px;
-    }
-    .research-point {
-      min-height: 190px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 14px;
-      background: #0a130d;
-    }
-    .research-point .mark {
-      margin-bottom: auto;
-      color: var(--green);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 24px;
-    }
-    .research-point h3 { margin-bottom: 7px; font-size: 17px; }
-    .research-point p { color: #9d9dae; font-size: 13px; }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-    }
-    .skill {
-      padding: 11px 16px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(13,23,17,.78);
-      color: #d0d0dc;
-      font-size: 14px;
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
-    }
-    .skill:hover {
-      transform: translateY(-2px);
-      border-color: rgba(85,255,139,.42);
-      color: #fff;
-    }
-
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .link-card {
-      min-height: 112px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(13,23,17,.82);
-      transition: transform 0.22s, border-color 0.22s;
-    }
-    .link-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(85,255,139,.42);
-    }
-    .link-card span:first-child {
-      color: #829486;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-family: "IBM Plex Mono", monospace;
-    }
-    .link-card strong { font-family: "IBM Plex Mono", monospace; font-size: 15px; }
-    .foundation-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .foundation-card {
-      min-height: 120px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(13,23,17,.82);
-    }
-    .foundation-card strong { color: #fff; font-size: 17px; }
-    .foundation-card span { color: var(--muted); font-size: 13px; }
-    .foundation-thanks {
-      margin-top: 24px;
-      color: var(--green);
-      font-size: clamp(18px, 3vw, 28px);
-      font-weight: 700;
-      text-align: center;
-    }
-
-    footer {
-      padding: 34px 0;
-      border-top: 1px solid var(--line);
-      color: #858596;
-      font-size: 13px;
-    }
-    footer .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    footer a:hover { color: #fff; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.72s ease, transform 0.72s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    body {
-      background: #020403;
-      color: #72ff91;
-      font-family: "IBM Plex Mono", Consolas, monospace;
-    }
-    body::before {
-      opacity: 0.12;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        rgba(95, 255, 130, 0.08) 0,
-        rgba(95, 255, 130, 0.08) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-      background-size: auto;
-      mask-image: none;
-    }
-    nav, nav.scrolled { background: rgba(2, 4, 3, 0.96); }
-    .hero::before { display: none; }
-    h1, h2, h3 { color: #72ff91; font-family: "IBM Plex Mono", Consolas, monospace; }
-    p, .hero-lead, .hero-meta, .hero-meta strong, .about-copy p,
-    .timeline-item p, .project-card p, .research-lead p, .research-point p,
-    footer { color: #91c99d; }
-    .hero-inner { max-width: 100%; }
-    .terminal-window {
-      overflow: hidden;
-      border: 1px solid rgba(95, 255, 130, 0.48);
-      background: rgba(0, 0, 0, 0.94);
-      box-shadow: 0 0 48px rgba(48, 255, 95, 0.08);
-    }
+    .terminal-window { width: 100%; border: 1px solid var(--border); background: var(--background); }
     .terminal-titlebar {
-      min-height: 42px;
       display: flex;
+      min-height: 44px;
       align-items: center;
-      gap: 8px;
-      padding: 0 16px;
-      border-bottom: 1px solid rgba(95, 255, 130, 0.24);
-      background: #080d09;
-      color: #70dc88;
+      gap: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--green);
       font-size: 12px;
     }
-    .terminal-lights { display: flex; gap: 5px; margin-right: 8px; }
-    .terminal-lights span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #45ee70;
-      opacity: 0.8;
+    .terminal-lights { display: flex; gap: 6px; }
+    .terminal-lights span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .terminal-body { padding: clamp(24px, 6vw, 56px); }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
-    .terminal-caption { margin-left: auto; opacity: 0.7; }
-    .terminal-body { padding: clamp(24px, 5vw, 54px); }
-    .hero-kicker { color: #76e88d; }
-    .hero h1 {
-      max-width: none;
-      margin: 0 0 24px;
-      color: #63ff83;
-      font-size: clamp(32px, 8vw, 78px);
-      letter-spacing: -0.06em;
-      line-height: 1.2;
+    .hero-kicker { margin-bottom: 30px; }
+    .terminal-command { margin: 0 0 8px; color: var(--bright-green); font-size: 13px; }
+    .hero-title {
+      min-height: 1.3em;
+      margin: 0 0 28px;
+      color: var(--bright-green);
+      font-size: clamp(30px, 7vw, 68px);
+      font-weight: 600;
+      letter-spacing: -0.07em;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
-    .hero h1::before { display: none; }
-    .hero h1 span { display: inline; }
     .typed-cursor {
       display: inline-block;
-      width: 0.6em;
+      width: 0.55em;
       height: 0.95em;
-      margin-left: 0.08em;
+      margin-left: 0.1em;
       vertical-align: -0.08em;
-      border-right: 3px solid #63ff83;
+      border-right: 2px solid var(--bright-green);
       animation: cursor-blink 0.8s steps(2, start) infinite;
     }
     @keyframes cursor-blink { to { visibility: hidden; } }
-    .terminal-command {
-      margin: 0 0 12px;
-      color: #64ff83;
-      font-size: 14px;
+    .hero-lead {
+      height: calc(1.7em * 3);
+      max-width: 820px;
+      margin: 0 0 22px;
+      color: var(--text);
+      font-size: clamp(14px, 1.7vw, 17px);
+      line-height: 1.7;
     }
-    .terminal-command::before { content: "emmad@kryv-nexus:~$ "; color: #a0ffb3; }
-    .hero-lead { max-width: 820px; min-height: 3.3em; font-size: clamp(15px, 2vw, 18px); }
-    .terminal-meta { margin-top: 20px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 26px; color: var(--muted); font-size: 13px; }
+    .hero-meta span + span::before { content: "/"; margin-right: 20px; color: var(--green); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
     .button {
-      border-color: #47d96a;
-      border-radius: 2px;
-      color: #80ff9b;
-      font-family: "IBM Plex Mono", Consolas, monospace;
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--green);
+      color: var(--bright-green);
+      font-size: 13px;
+      font-weight: 600;
     }
-    .button.primary {
-      border: 1px solid #63ff83;
-      background: #07140a;
-      box-shadow: inset 0 0 18px rgba(57, 248, 121, 0.08);
+    .button:hover { background: #0c1a10; }
+    .button.primary { background: #0b1c11; }
+    .button.primary:hover { background: #102719; }
+
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 760px; margin-bottom: 32px; }
+    .section-heading h2, .about-copy h2, .research-lead h2 {
+      margin: 0;
+      color: var(--bright-green);
+      font-size: clamp(27px, 5vw, 44px);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 1.3;
     }
-    .button.primary:hover { box-shadow: 0 0 24px rgba(57, 248, 121, 0.18); }
-    .timeline-item, .project-card, .research-lead, .research-panel,
-    .research-point, .skill, .link-card {
-      border-radius: 3px;
-      border-color: rgba(95, 255, 130, 0.25);
-      background: #050806;
-      box-shadow: none;
+    .story-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .story-card, .project-card, .research-lead, .research-point, .link-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
-    .project-card:hover, .link-card:hover { border-color: #63ff83; }
-    .project-card::after { display: none; }
-    .skill, .link-card strong, .tag, .status, .step,
-    .project-card .number, .link-card span:first-child {
-      color: #83f99c;
-      font-family: "IBM Plex Mono", Consolas, monospace;
+    .story-card { min-height: 220px; padding: 20px; }
+    .step, .project-type, .status, .project-number, .link-category {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
-    .status { border-radius: 2px; }
-    .status::before { background: #63ff83; }
-    .research-point { background: #030504; }
-    .gradient-text {
-      background: none;
-      color: #63ff83;
-      -webkit-text-fill-color: currentColor;
+    .story-card h3, .project-card h3, .research-point h3 {
+      margin: 18px 0 8px;
+      color: var(--bright-green);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.5;
     }
-    .reveal { opacity: 1; transform: none; }
+    .story-card p, .project-card p, .research-point p, .about-copy p, .research-lead > p:last-child {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .about-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 48px; }
+    .portrait { position: relative; min-height: 420px; margin: 0; border: 1px solid var(--border); background: var(--surface); }
+    .portrait img { width: 100%; height: 420px; object-fit: cover; object-position: center; }
+    .portrait-label {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(5, 5, 5, 0.92);
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    .about-copy h2 { margin-bottom: 20px; }
+    .about-copy p { margin: 0 0 14px; font-size: 14px; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .project-card { display: flex; min-height: 290px; flex-direction: column; padding: 22px; }
+    .project-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; }
+    .status::before { width: 6px; height: 6px; border-radius: 50%; background: var(--green); content: ""; }
+    .project-card h3 { margin-top: 30px; font-size: 19px; }
+    .project-card p { font-size: 13px; }
+    .project-number { margin-top: auto; padding-top: 24px; }
+
+    .research-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .research-lead { padding: 26px; }
+    .research-lead h2 { margin-bottom: 16px; }
+    .research-lead > p:last-child { font-size: 14px; line-height: 1.8; }
+    .research-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .research-point { display: flex; min-height: 190px; flex-direction: column; justify-content: flex-end; padding: 18px; }
+    .research-point .step { margin-bottom: auto; font-size: 20px; }
+    .research-point h3 { margin-top: 24px; font-size: 15px; }
+    .research-point p { font-size: 12px; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); font-size: 12px; }
+    .link-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .link-card { display: flex; min-height: 110px; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .link-card:hover { border-color: var(--bright-green); }
+    .link-category { color: var(--muted); }
+    .link-card strong { color: var(--bright-green); font-size: 13px; font-weight: 500; }
+
+    footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+    footer p { margin: 0; }
+
+    .reveal { opacity: 1; }
+    .js .reveal { opacity: 0; transition: opacity 0.6s ease; }
+    .js .reveal.visible { opacity: 1; }
     .sr-only {
       position: absolute;
       width: 1px;
       height: 1px;
       padding: 0;
-      margin: -1px;
       overflow: hidden;
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-      .typed-cursor { animation: none; }
-    }
-
-    @media (max-width: 900px) {
+    @media (max-width: 850px) {
+      .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px; }
       .project-grid { grid-template-columns: 1fr 1fr; }
       .project-card:last-child { grid-column: 1 / -1; }
-      .timeline { grid-template-columns: 1fr 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      .portrait { min-height: 420px; }
-      .portrait img { height: 420px; }
       .research-grid { grid-template-columns: 1fr; }
+      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 680px) {
-      .wrap { width: min(100% - 32px, 1080px); }
-      .section { padding: 82px 0; }
-      .links { gap: 16px; }
-      .links a:nth-child(2), .links a:nth-child(3), .links a:nth-child(4) { display: none; }
-      .hero { min-height: 760px; padding-top: 110px; }
-      .hero h1 { font-size: clamp(30px, 8vw, 48px); }
-      .hero-lead { font-size: 18px; }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { min-height: 100svh; padding-top: 80px; }
       .terminal-body { padding: 24px 18px; }
-      .terminal-caption { display: none; }
-      .hero-meta span + span::before { display: none; }
-      .hero-meta span + span { width: 100%; }
-      .portrait { min-height: 380px; }
-      .portrait img { height: 380px; }
-      .project-grid, .timeline { grid-template-columns: 1fr; }
+      .hero-title { font-size: clamp(29px, 9vw, 42px); }
+      .hero-lead { height: calc(1.7em * 5); }
+      .hero-meta { flex-direction: column; gap: 4px; }
+      .hero-meta span + span::before { content: none; }
+      .section { padding: 68px 0; }
+      .story-grid, .about-grid, .project-grid, .research-points { grid-template-columns: 1fr; }
       .project-card:last-child { grid-column: auto; }
-      .timeline-item { min-height: 160px; }
-      .research-panel { grid-template-columns: 1fr; }
-      .research-lead { padding: 26px; }
+      .story-card { min-height: 0; }
+      .portrait, .portrait img { min-height: 360px; height: 360px; }
       .link-grid { grid-template-columns: 1fr 1fr; }
-      .foundation-grid { grid-template-columns: 1fr; }
-      footer .wrap { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .js .reveal { opacity: 1; transition: none; }
     }
   </style>
 </head>
 <body>
-  <nav id="nav" aria-label="Primary navigation">
+  <nav class="site-header" aria-label="Primary navigation">
     <div class="wrap">
-      <a class="logo" href="#top" aria-label="KRYV-NEXUS home">KRYV<span>-NEXUS</span></a>
-      <div class="links">
-        <a href="#contact">Contact</a>
-        <div class="dropdown" id="navDropdown">
-          <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu">Explore ▾</button>
-          <div class="dropdown-menu" id="navMenu" role="menu">
-            <a href="#story" role="menuitem">01 · Story</a>
-            <a href="#projects" role="menuitem">02 · Projects</a>
-            <a href="#research" role="menuitem">03 · Research</a>
-            <a href="#foundation" role="menuitem">04 · Foundation Behind Emmad Safdar</a>
-          </div>
-        </div>
-      </div>
+      <a class="logo" href="#top" aria-label="KRYV-NEXUS home">KRYV-NEXUS</a>
+      <a class="story-link" href="#story">Story</a>
     </div>
   </nav>
 
   <main id="top">
     <header class="hero">
-      <div class="wrap hero-inner reveal">
+      <div class="wrap">
         <div class="terminal-window">
-          <div class="terminal-titlebar" aria-hidden="true">
-            <span class="terminal-lights"><span></span><span></span><span></span></span>
+          <div class="terminal-titlebar">
+            <span class="terminal-lights" aria-hidden="true"><span></span><span></span><span></span></span>
             <span>emmad@kryv-nexus: ~</span>
-            <span class="terminal-caption">zsh — 80×24</span>
           </div>
           <div class="terminal-body">
-            <p class="hero-kicker"><span class="dot"></span> Independent technology studio</p>
-            <p class="terminal-command">whoami</p>
-            <h1 aria-label="Emmad Safdar"><span id="typedName" aria-hidden="true"></span><span class="typed-cursor" aria-hidden="true"></span></h1>
-            <p class="terminal-command">cat role.txt</p>
+            <p class="eyebrow hero-kicker">● Independent technology studio</p>
+            <p class="terminal-command">emmad@kryv-nexus:~$ whoami</p>
+            <h1 class="hero-title" aria-label="Emmad Safdar"><span id="typedName" aria-hidden="true"></span><span class="typed-cursor" aria-hidden="true"></span></h1>
+            <p class="terminal-command">emmad@kryv-nexus:~$ cat role.txt</p>
             <p class="hero-lead" aria-hidden="true"><span id="typedIntro"></span><span class="typed-cursor" aria-hidden="true"></span></p>
-            <span class="sr-only">Founder and Owner of KRYV-NEXUS Technologies. I design, code, test, and launch fast, private tools from Pakistan.</span>
-          <div class="hero-meta terminal-meta">
-          <span><strong>Islamabad / Rawalpindi</strong></span>
-          <span>Bahria Town Phase 1</span>
-          <span>Pakistan</span>
-          </div>
-          <div class="buttons">
-            <a class="button primary" href="#projects">View Projects <span aria-hidden="true">↗</span></a>
-            <a class="button" href="https://github.com/emmadleo9" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+            <span class="sr-only">Founder &amp; Owner of KRYV-NEXUS Technologies. I design, code, test, and launch fast, private tools from Pakistan.</span>
+            <div class="hero-meta">
+              <span>Islamabad / Rawalpindi</span>
+              <span>Pakistan</span>
+            </div>
+            <div class="buttons">
+              <a class="button primary" href="#projects">View Projects ↗&#xfe0e;</a>
+              <a class="button" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">GitHub ↗&#xfe0e;</a>
+            </div>
           </div>
         </div>
       </div>
@@ -814,26 +312,26 @@
     <section class="section" id="story">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">My Story</p>
-          <h2>Building from <span class="gradient-text">the first line.</span></h2>
+          <p class="eyebrow">— My Story</p>
+          <h2>Building from the first line.</h2>
         </div>
-        <div class="timeline reveal">
-          <article class="timeline-item">
+        <div class="story-grid">
+          <article class="story-card reveal">
             <span class="step">01 · Start</span>
             <h3>One-man company</h3>
             <p>I began KRYV-NEXUS by taking responsibility for the complete process: design, code, testing, and launch.</p>
           </article>
-          <article class="timeline-item">
+          <article class="story-card reveal">
             <span class="step">02 · Build</span>
             <h3>KRYV-NEXUS VPN</h3>
             <p>Building a WireGuard-based VPN for speed, security, and practical everyday use.</p>
           </article>
-          <article class="timeline-item">
+          <article class="story-card reveal">
             <span class="step">03 · Explore</span>
             <h3>Privacy research</h3>
             <p>Studying how network identity extends beyond an IP address and which safeguards genuinely protect users.</p>
           </article>
-          <article class="timeline-item">
+          <article class="story-card reveal">
             <span class="step">04 · Next</span>
             <h3>Research &amp; systems</h3>
             <p>Advancing Kryvnara OS and developing a foundation for original privacy research to publish in the future.</p>
@@ -846,11 +344,11 @@
       <div class="wrap about-grid">
         <figure class="portrait reveal">
           <img src="profile.jpg" alt="Emmad Safdar outdoors near a stream and rocks">
-          <figcaption class="portrait-label">Emmad Safdar · Islamabad</figcaption>
+          <figcaption class="portrait-label">EMMAD SAFDAR · ISLAMABAD</figcaption>
         </figure>
         <div class="about-copy reveal">
-          <p class="eyebrow">About Me</p>
-          <h2>Founder by work. <span class="gradient-text">Builder by nature.</span></h2>
+          <p class="eyebrow">— About Me</p>
+          <h2>Founder by work. Builder by nature.</h2>
           <p>I am Emmad Safdar, founder and owner of KRYV-NEXUS Technologies.</p>
           <p>I work as an indie developer and one-man company. That means I move from an idea to the interface, the implementation, and the final test without hiding behind a big team.</p>
           <p>My goal is direct: make technology fast, private, understandable, and useful. The work is made in Pakistan, for Pakistan, while aiming beyond our borders.</p>
@@ -861,36 +359,36 @@
     <section class="section" id="projects">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">Selected Work</p>
-          <h2>Things I am <span class="gradient-text">building.</span></h2>
+          <p class="eyebrow">— Selected Work</p>
+          <h2>Things I am building.</h2>
         </div>
-        <div class="project-grid reveal">
-          <article class="project-card">
+        <div class="project-grid">
+          <article class="project-card reveal">
             <div class="project-meta">
-              <span class="tag">VPN · WireGuard</span>
+              <span class="project-type">VPN · WireGuard</span>
               <span class="status">In Development</span>
             </div>
             <h3>KRYV-NEXUS VPN</h3>
             <p>A fast, secure VPN focused on practical privacy. Built around WireGuard for low overhead, strong performance, and everyday use.</p>
-            <span class="number">PROJECT 01</span>
+            <span class="project-number">PROJECT 01</span>
           </article>
-          <article class="project-card">
+          <article class="project-card reveal">
             <div class="project-meta">
-              <span class="tag">Operating System</span>
+              <span class="project-type">Operating System</span>
               <span class="status">Concept</span>
             </div>
             <h3>Kryvnara OS</h3>
             <p>An experimental privacy-focused operating system concept exploring a more intentional, controlled computing environment.</p>
-            <span class="number">PROJECT 02</span>
+            <span class="project-number">PROJECT 02</span>
           </article>
-          <article class="project-card">
+          <article class="project-card reveal">
             <div class="project-meta">
-              <span class="tag">Privacy Research</span>
+              <span class="project-type">Privacy Research</span>
               <span class="status">Research</span>
             </div>
             <h3>Privacy Network Research</h3>
             <p>Original research into whether a VPN alone protects identity, and how distributed volunteer networks might improve network resilience and privacy.</p>
-            <span class="number">PROJECT 03</span>
+            <span class="project-number">PROJECT 03</span>
           </article>
         </div>
       </div>
@@ -899,29 +397,28 @@
     <section class="section" id="research">
       <div class="wrap research-grid">
         <div class="research-lead reveal">
-          <p class="eyebrow">Research Direction</p>
-          <h2>Privacy is more than <span class="gradient-text">an IP address.</span></h2>
-          <p>Changing an IP address may improve location privacy, but it does not automatically stop every form of exposure. DNS requests, device fingerprints, time zone settings, mobile identifiers, and network behavior can still reveal useful context.</p>
-          <p style="margin-top:16px">I am researching whether volunteer mesh and residential networks could distribute traffic responsibly, while keeping clear limits around identity, consent, legal accountability, and network safety.</p>
+          <p class="eyebrow">— Research Direction</p>
+          <h2>Privacy is more than an IP address.</h2>
+          <p>Changing an IP address may improve location privacy, but it does not automatically stop every form of exposure. DNS requests, device fingerprints, time zone settings, mobile identifiers, and network behavior can still reveal useful context. I am researching whether volunteer mesh and residential networks could distribute traffic responsibly, while keeping clear limits around identity, consent, legal accountability, and network safety.</p>
         </div>
-        <div class="research-panel reveal">
-          <article class="research-point">
-            <span class="mark">01</span>
+        <div class="research-points">
+          <article class="research-point reveal">
+            <span class="step">01</span>
             <h3>Beyond VPNs</h3>
             <p>Examining DNS leaks and fingerprinting that may remain after a tunnel is established.</p>
           </article>
-          <article class="research-point">
-            <span class="mark">02</span>
+          <article class="research-point reveal">
+            <span class="step">02</span>
             <h3>Volunteer networks</h3>
             <p>Studying shared-bandwidth models similar to community relay networks.</p>
           </article>
-          <article class="research-point">
-            <span class="mark">03</span>
+          <article class="research-point reveal">
+            <span class="step">03</span>
             <h3>MAC vs. IMEI</h3>
             <p>MAC addresses are local link identifiers and do not leave the local router; IMEI sharing presents serious tracking and legal risk.</p>
           </article>
-          <article class="research-point">
-            <span class="mark">04</span>
+          <article class="research-point reveal">
+            <span class="step">04</span>
             <h3>Responsible systems</h3>
             <p>Privacy work should improve protection without pretending that unsafe identifier sharing is a solution.</p>
           </article>
@@ -929,11 +426,11 @@
       </div>
     </section>
 
-    <section class="section" id="skills">
+    <section class="section" id="capabilities">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">Capabilities</p>
-          <h2>Skills &amp; <span class="gradient-text">focus.</span></h2>
+          <p class="eyebrow">— Capabilities</p>
+          <h2>Skills &amp; focus.</h2>
         </div>
         <div class="skills reveal">
           <span class="skill">VPN &amp; Networking</span>
@@ -947,60 +444,28 @@
       </div>
     </section>
 
-    <section class="section" id="foundation">
+    <section class="section" id="links">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">Foundation Behind Emmad Safdar</p>
-          <h2>The people behind <span class="gradient-text">the backbone.</span></h2>
-        </div>
-        <div class="foundation-grid reveal">
-          <article class="foundation-card">
-            <strong data-terminal="Safdar Anwar"></strong>
-            <span>Supportive Father</span>
-          </article>
-          <article class="foundation-card">
-            <strong data-terminal="Saira Safdar"></strong>
-            <span>Supportive Sister</span>
-          </article>
-          <article class="foundation-card">
-            <strong data-terminal="Faseeh Babar"></strong>
-            <span>Supportive Friend and Resource Helper</span>
-          </article>
-          <article class="foundation-card">
-            <strong data-terminal="Yaameen Babar"></strong>
-            <span>Supportive Friend</span>
-          </article>
-        </div>
-        <p class="foundation-thanks reveal" data-terminal="You all are my backbone hats off to you all."></p>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Links</p>
-          <h2>Find me <span class="gradient-text">online.</span></h2>
+          <p class="eyebrow">— Links</p>
+          <h2>Find me online.</h2>
         </div>
         <div class="link-grid reveal">
-          <a class="link-card" href="https://github.com/emmadleo9" target="_blank" rel="noopener">
-            <span>Code</span>
-            <strong>GitHub ↗</strong>
+          <a class="link-card" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">
+            <span class="link-category">Code</span>
+            <strong>GitHub ↗&#xfe0e;</strong>
           </a>
-          <a class="link-card" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener">
-            <span>Research</span>
-            <strong>ORCID ↗</strong>
+          <a class="link-card" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">
+            <span class="link-category">Research</span>
+            <strong>ORCID ↗&#xfe0e;</strong>
           </a>
-          <a class="link-card" href="https://www.linkedin.com/in/emmad-safdar-a907b42a6?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">
-            <span>Professional</span>
-            <strong>LinkedIn ↗</strong>
-          </a>
-          <a class="link-card" href="https://www.instagram.com/cinder.walker" target="_blank" rel="noopener">
-            <span>Social</span>
-            <strong>Instagram ↗</strong>
+          <a class="link-card" href="https://www.linkedin.com/in/emmad-safdar-a907b42a6" target="_blank" rel="noopener noreferrer">
+            <span class="link-category">Professional</span>
+            <strong>LinkedIn ↗&#xfe0e;</strong>
           </a>
           <a class="link-card" href="mailto:emmadsafdar79@gmail.com">
-            <span>Direct</span>
-            <strong>Email ↗</strong>
+            <span class="link-category">Direct</span>
+            <strong>Email ↗&#xfe0e;</strong>
           </a>
         </div>
       </div>
@@ -1010,28 +475,28 @@
   <footer>
     <div class="wrap">
       <p>© 2026 KRYV-NEXUS Technologies. All rights reserved.</p>
-      <p>Built by <a href="https://github.com/emmadleo9" target="_blank" rel="noopener">Emmad Safdar</a></p>
+      <p>Built by Emmad Safdar</p>
     </div>
   </footer>
 
   <script>
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const typeText = (element, text, delay, done) => {
+    const typedName = document.getElementById("typedName");
+    const typedIntro = document.getElementById("typedIntro");
+    const introText = "Founder & Owner of KRYV-NEXUS Technologies. I design, code, test, and launch fast, private tools from Pakistan.";
+
+    const typeText = (element, text, delay, onComplete) => {
       let index = 0;
       const step = () => {
         element.textContent = text.slice(0, ++index);
         if (index < text.length) {
           window.setTimeout(step, delay);
-        } else if (done) {
-          done();
+        } else if (onComplete) {
+          onComplete();
         }
       };
       step();
     };
-
-    const typedName = document.getElementById("typedName");
-    const typedIntro = document.getElementById("typedIntro");
-    const introText = "Founder & Owner of KRYV-NEXUS Technologies. I design, code, test, and launch fast, private tools from Pakistan.";
 
     if (prefersReducedMotion) {
       typedName.textContent = "Emmad Safdar";
@@ -1040,63 +505,19 @@
       typeText(typedName, "Emmad Safdar", 85, () => typeText(typedIntro, introText, 18));
     }
 
-    const nav = document.getElementById("nav");
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      document.documentElement.classList.add("js");
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-    const updateNav = () => {
-      nav.classList.toggle("scrolled", window.scrollY > 18);
-    };
-
-    updateNav();
-    window.addEventListener("scroll", updateNav, { passive: true });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
-
-    document.querySelectorAll(".reveal").forEach((element) => {
-      observer.observe(element);
-    });
-
-    const terminalElements = document.querySelectorAll("[data-terminal]");
-    const terminalObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const element = entry.target;
-        const text = element.dataset.terminal;
-        element.removeAttribute("data-terminal");
-        if (prefersReducedMotion) {
-          element.textContent = text;
-        } else {
-          typeText(element, text, 22);
-        }
-        terminalObserver.unobserve(element);
-      });
-    }, { threshold: 0.35 });
-    terminalElements.forEach((element) => terminalObserver.observe(element));
-
-    const navDropdown = document.getElementById("navDropdown");
-    const dropdownButton = navDropdown.querySelector("button");
-    dropdownButton.addEventListener("click", () => {
-      const open = navDropdown.classList.toggle("open");
-      dropdownButton.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", (event) => {
-      if (!navDropdown.contains(event.target)) {
-        navDropdown.classList.remove("open");
-        dropdownButton.setAttribute("aria-expanded", "false");
-      }
-    });
-    navDropdown.querySelectorAll(".dropdown-menu a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navDropdown.classList.remove("open");
-        dropdownButton.setAttribute("aria-expanded", "false");
-      });
-    });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    }
   </script>
 </body>
 </html>
