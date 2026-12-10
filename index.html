@@ -361,31 +361,34 @@
     .boot-box { width: min(560px, 100%); text-align: center; }
     .boot-logo {
       margin: 0;
-      color: #00e5ff;
+      color: #00ff88;
       font-size: clamp(34px, 9vw, 64px);
       font-weight: 700;
       letter-spacing: 0.14em;
       line-height: 1.2;
-      text-shadow: 0 0 6px rgba(0, 229, 255, 0.9), 0 0 22px rgba(255, 45, 149, 0.8), 3px 3px 0 rgba(255, 45, 149, 0.55);
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.55), 0 0 24px rgba(0, 255, 136, 0.25);
     }
-    .boot-text { max-width: 440px; margin: 28px auto 34px; color: var(--green); font-size: 13px; line-height: 1.9; text-align: left; white-space: pre-wrap; }
+    .boot-text { max-width: 440px; margin: 28px auto 34px; color: #00cc66; font-size: 13px; line-height: 1.9; text-align: left; white-space: pre-wrap; }
     .boot-text p { margin: 0; }
+    .boot-ok { color: #00ff88; }
+    .boot-cursor { color: #00ff88; animation: boot-cursor-blink 0.8s steps(2, start) infinite; }
+    @keyframes boot-cursor-blink { to { visibility: hidden; } }
     #initBtn {
       min-height: 52px;
       padding: 12px 30px;
-      border: 1px solid #ff2d95;
-      background: rgba(255, 45, 149, 0.08);
-      color: #ff7ac0;
+      border: 1px solid #00ff88;
+      background: #000000;
+      color: #00ff88;
       font: inherit;
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.12em;
       cursor: pointer;
-      text-shadow: 0 0 8px rgba(255, 45, 149, 0.8);
-      box-shadow: 0 0 18px rgba(255, 45, 149, 0.35), inset 0 0 12px rgba(255, 45, 149, 0.12);
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.55);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.25), inset 0 0 12px rgba(0, 255, 136, 0.12);
     }
-    #initBtn:hover { background: rgba(255, 45, 149, 0.18); }
-    #initBtn:focus-visible { outline: 2px solid #00e5ff; outline-offset: 4px; }
+    #initBtn:hover { background: #00ff88; color: #000000; }
+    #initBtn:focus-visible { outline: 2px solid #00ff88; outline-offset: 4px; }
     #initBtn:disabled { opacity: 0.6; cursor: wait; }
     #offlinePlayer {
       position: fixed;
@@ -679,9 +682,9 @@
       <p class="boot-logo" id="bootTitle">KRYV-NEXUS</p>
       <div class="boot-text" aria-hidden="true">
         <p>emmad@kryv-nexus:~$ ./boot --portfolio</p>
-        <p>loading modules .................... OK</p>
-        <p>loading offline audio .............. OK</p>
-        <p>press INITIALIZE to continue_</p>
+        <p>loading modules .................... <span class="boot-ok">OK</span></p>
+        <p>loading offline audio .............. <span class="boot-ok">OK</span></p>
+        <p>press INITIALIZE to continue<span class="boot-cursor">_</span></p>
       </div>
       <button id="initBtn" type="button">[ INITIALIZE ]</button>
     </div>
