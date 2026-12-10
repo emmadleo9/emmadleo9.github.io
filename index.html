@@ -53,12 +53,13 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; background: #000000; }
     body {
       min-width: 320px;
       margin: 0;
+      padding-bottom: 460px;
       overflow-x: hidden;
-      background: var(--background);
+      background: #000000;
       color: var(--text);
       font-size: 15px;
       line-height: 1.7;
@@ -342,7 +343,8 @@
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
     footer p { margin: 0; }
 
-    .reveal { opacity: 1; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+    .section-heading, .section-heading h2, .about-copy h2, .research-lead h2 { position: static; }
     body.boot-locked { overflow: hidden; }
     #bootOverlay {
       position: fixed;
@@ -467,6 +469,7 @@
     .playlist .pl-meta strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .playlist .pl-meta span { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     @media (max-width: 600px) {
+      body { padding-bottom: 400px; }
       #offlinePlayer { right: 10px; bottom: 10px; }
       .playlist { max-height: 150px; }
       .volume-label input { width: 56px; }
