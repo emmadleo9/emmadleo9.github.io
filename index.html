@@ -670,7 +670,20 @@
     }
   </style>
 </head>
-<body>
+<body class="boot-locked">
+  <div id="bootOverlay" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
+    <div class="boot-box">
+      <p class="boot-logo" id="bootTitle">KRYV-NEXUS</p>
+      <div class="boot-text" aria-hidden="true">
+        <p>emmad@kryv-nexus:~$ ./boot --portfolio</p>
+        <p>loading modules .................... OK</p>
+        <p>loading offline audio .............. OK</p>
+        <p>press INITIALIZE to continue_</p>
+      </div>
+      <button id="initBtn" type="button">[ INITIALIZE ]</button>
+    </div>
+  </div>
+  <noscript><style>#bootOverlay { display: none !important; } body.boot-locked { overflow: visible !important; }</style></noscript>
   <div id="scrollProgress" aria-hidden="true"></div>
   <nav class="site-header" aria-label="Primary navigation">
     <div class="wrap">
@@ -1049,6 +1062,37 @@
       <p>Built by Emmad Safdar</p>
     </div>
   </footer>
+
+  <div id="offlinePlayer" role="region" aria-label="Offline music player">
+    <div class="player-head">
+      <span>Spotify: OFFLINE - Offline Mode</span>
+      <button id="playerToggle" type="button" aria-expanded="true" aria-controls="playerBody" aria-label="Collapse player">⌄</button>
+    </div>
+    <div class="player-body" id="playerBody">
+      <div class="now-playing">
+        <img id="playerCover" src="images/john-wick.webp" width="400" height="400" alt="Now playing cover">
+        <div class="np-meta">
+          <strong id="playerTitle">John Wick Mode</strong>
+          <span id="playerArtist">Le Castle Vania</span>
+        </div>
+      </div>
+      <div class="player-progress">
+        <span id="currentTime">0:00</span>
+        <input id="progressBar" type="range" min="0" max="1000" value="0" aria-label="Seek through song">
+        <span id="durationTime">0:00</span>
+      </div>
+      <div class="player-controls">
+        <button id="prevBtn" type="button" aria-label="Previous song">‹‹</button>
+        <button id="playBtn" type="button" aria-label="Play or pause">▶</button>
+        <button id="nextBtn" type="button" aria-label="Next song">››</button>
+        <label class="volume-label">Vol
+          <input id="volumeBar" type="range" min="0" max="100" value="85" aria-label="Volume">
+        </label>
+      </div>
+      <ol class="playlist" id="playlist" aria-label="Offline playlist"></ol>
+    </div>
+  </div>
+  <audio id="audioPlayer" preload="metadata"></audio>
 
   <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
