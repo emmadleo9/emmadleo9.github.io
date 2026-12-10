@@ -64,8 +64,55 @@
       justify-content: space-between;
     }
     .logo { color: var(--bright-green); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
     .story-link { color: var(--text); font-size: 13px; }
     .story-link:hover, footer a:hover { color: var(--bright-green); }
+    .dropdown { position: relative; }
+    .dropdown-toggle {
+      min-height: 40px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--green);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .dropdown-toggle:hover, .dropdown.open .dropdown-toggle { border-color: var(--green); }
+    .dropdown-toggle:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 3px; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 11;
+      width: min(280px, calc(100vw - 32px));
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.16s ease, visibility 0.16s ease;
+    }
+    .dropdown.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .dropdown-menu a {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 9px 13px;
+      color: var(--text);
+      font-size: 12px;
+    }
+    .dropdown-menu a + a { border-top: 1px solid var(--border); }
+    .dropdown-menu a:hover, .dropdown-menu a:focus-visible {
+      background: #0c1a10;
+      color: var(--bright-green);
+    }
 
     .hero {
       display: flex;
@@ -247,11 +294,30 @@
 
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); font-size: 12px; }
-    .link-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .link-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
     .link-card { display: flex; min-height: 110px; flex-direction: column; justify-content: space-between; padding: 16px; }
     .link-card:hover { border-color: var(--bright-green); }
     .link-category { color: var(--muted); }
     .link-card strong { color: var(--bright-green); font-size: 13px; font-weight: 500; }
+
+    .foundation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .foundation-card {
+      display: flex;
+      min-height: 120px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .foundation-card strong { color: var(--bright-green); font-size: 16px; font-weight: 500; }
+    .foundation-card span { color: var(--muted); font-size: 12px; }
+    .foundation-thanks {
+      margin: 24px 0 0;
+      color: var(--green);
+      font-size: clamp(16px, 2.5vw, 22px);
+      text-align: center;
+    }
 
     footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
@@ -289,6 +355,7 @@
       .hero-meta span + span::before { content: none; }
       .section { padding: 68px 0; }
       .story-grid, .about-grid, .project-grid, .research-points { grid-template-columns: 1fr; }
+      .foundation-grid { grid-template-columns: 1fr; }
       .project-card:last-child { grid-column: auto; }
       .story-card { min-height: 0; }
       .portrait, .portrait img { min-height: 360px; height: 360px; }
@@ -305,7 +372,21 @@
   <nav class="site-header" aria-label="Primary navigation">
     <div class="wrap">
       <a class="logo" href="#top" aria-label="KRYV-NEXUS home">KRYV-NEXUS</a>
-      <a class="story-link" href="#story">Story</a>
+      <div class="nav-actions">
+        <a class="story-link" href="#story">Story</a>
+        <div class="dropdown" id="navDropdown">
+          <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="navMenu">Explore <span aria-hidden="true">⌄</span></button>
+          <div class="dropdown-menu" id="navMenu" aria-label="Explore sections">
+            <a href="#story">01 · Story</a>
+            <a href="#about">02 · About</a>
+            <a href="#projects">03 · Selected work</a>
+            <a href="#research">04 · Research direction</a>
+            <a href="#capabilities">05 · Capabilities</a>
+            <a href="#foundation">06 · Foundation</a>
+            <a href="#links">07 · Links</a>
+          </div>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -479,6 +560,34 @@
       </div>
     </section>
 
+    <section class="section" id="foundation">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">— Foundation Behind Emmad Safdar</p>
+          <h2>The people behind the backbone.</h2>
+        </div>
+        <div class="foundation-grid">
+          <article class="foundation-card reveal">
+            <strong>Safdar Anwar</strong>
+            <span>Supportive Father</span>
+          </article>
+          <article class="foundation-card reveal">
+            <strong>Saira Safdar</strong>
+            <span>Supportive Sister</span>
+          </article>
+          <article class="foundation-card reveal">
+            <strong>Faseeh Babar</strong>
+            <span>Supportive Friend and Resource Helper</span>
+          </article>
+          <article class="foundation-card reveal">
+            <strong>Yaameen Babar</strong>
+            <span>Supportive Friend</span>
+          </article>
+        </div>
+        <p class="foundation-thanks reveal">You all are my backbone hats off to you all.</p>
+      </div>
+    </section>
+
     <section class="section" id="links">
       <div class="wrap">
         <div class="section-heading reveal">
@@ -497,6 +606,10 @@
           <a class="link-card" href="https://www.linkedin.com/in/emmad-safdar-a907b42a6" target="_blank" rel="noopener noreferrer">
             <span class="link-category">Professional</span>
             <strong>LinkedIn <span class="external-arrow" aria-hidden="true"></span></strong>
+          </a>
+          <a class="link-card" href="https://www.instagram.com/cinder.walker" target="_blank" rel="noopener noreferrer">
+            <span class="link-category">Social</span>
+            <strong>Instagram <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
           <a class="link-card" href="mailto:emmadsafdar79@gmail.com">
             <span class="link-category">Direct</span>
@@ -553,6 +666,29 @@
 
       document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
     }
+
+    const navDropdown = document.getElementById("navDropdown");
+    const dropdownButton = navDropdown.querySelector(".dropdown-toggle");
+    const setDropdownOpen = (open) => {
+      navDropdown.classList.toggle("open", open);
+      dropdownButton.setAttribute("aria-expanded", String(open));
+    };
+
+    dropdownButton.addEventListener("click", () => {
+      setDropdownOpen(dropdownButton.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("click", (event) => {
+      if (!navDropdown.contains(event.target)) setDropdownOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && dropdownButton.getAttribute("aria-expanded") === "true") {
+        setDropdownOpen(false);
+        dropdownButton.focus();
+      }
+    });
+    navDropdown.querySelectorAll(".dropdown-menu a").forEach((link) => {
+      link.addEventListener("click", () => setDropdownOpen(false));
+    });
   </script>
 </body>
 </html>
