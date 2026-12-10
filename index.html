@@ -19,6 +19,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='30' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%2322ff88' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Emmad Safdar",
+    "url": "https://emmadleo9.github.io",
+    "image": "https://emmadleo9.github.io/profile.jpg",
+    "email": "mailto:emmadsafdar79@gmail.com",
+    "jobTitle": "Founder & Owner, KRYV-NEXUS Technologies",
+    "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressRegion": "Rawalpindi", "addressCountry": "PK" },
+    "sameAs": [
+      "https://github.com/emmadleo9",
+      "https://www.linkedin.com/in/emmad-safdar-a907b42a6",
+      "https://orcid.org/0009-0006-3514-0136",
+      "https://www.instagram.com/cinder.walker"
+    ],
+    "knowsAbout": ["WireGuard VPN", "Kryvnox-VPN", "Privacy Research", "HTML", "Rust", "C", "C++", "C#", "Kotlin", "Dart", "JavaScript", "Python"]
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -337,6 +357,162 @@
       border: 0;
     }
 
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 0;
+      height: 3px;
+      background: var(--bright-green);
+    }
+    #backToTop {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 12;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--green);
+      background: var(--surface);
+      color: var(--bright-green);
+      font: inherit;
+      font-size: 17px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+    #backToTop.visible { opacity: 1; visibility: visible; pointer-events: auto; }
+    #backToTop:hover { background: #0c1a10; }
+    #backToTop:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 3px; }
+    button.button { font: inherit; background: transparent; cursor: pointer; }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-size: 12px;
+    }
+    .availability::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bright-green);
+      content: "";
+      animation: availability-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes availability-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .interactive-terminal { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .terminal-output { max-height: 238px; margin-bottom: 14px; overflow-y: auto; color: var(--muted); font-size: 13px; }
+    .terminal-output p { margin: 0 0 9px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .terminal-output .echo { color: var(--bright-green); }
+    .terminal-output a { color: var(--bright-green); text-decoration: underline; text-underline-offset: 3px; }
+    .terminal-form {
+      display: flex;
+      min-height: 46px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .terminal-form:focus-within { border-color: var(--green); }
+    .terminal-form .prompt { flex: none; color: var(--bright-green); font-size: 13px; white-space: nowrap; }
+    #terminalInput {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      caret-color: var(--bright-green);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .terminal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .command-chip {
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--green);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .command-chip:hover { border-color: var(--bright-green); color: var(--bright-green); }
+    .command-chip:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 3px; }
+    .copy-feedback { min-height: 1.2em; margin: 10px 0 0; color: var(--green); font-size: 12px; }
+    .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .stack-tag { padding: 4px 8px; border: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+    .project-link { display: inline-flex; margin-top: 18px; color: var(--bright-green); font-size: 13px; font-weight: 600; }
+    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .waitlist-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .waitlist-form label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .waitlist-row { display: flex; gap: 8px; }
+    .waitlist-row input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+    }
+    .waitlist-row input:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 2px; }
+    .waitlist-row button {
+      flex: none;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid var(--green);
+      background: #0b1c11;
+      color: var(--bright-green);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .waitlist-row button:hover { background: #102719; }
+    .waitlist-note { margin-top: 8px !important; font-size: 11px !important; }
+    .now-panel { border: 1px solid var(--border); background: var(--surface); }
+    .now-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 18px 20px; }
+    .now-item + .now-item { border-top: 1px solid var(--border); }
+    .now-item strong { color: var(--bright-green); font-size: 15px; font-weight: 500; }
+    .now-item span { color: var(--muted); font-size: 13px; }
+    .now-item .status { color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .research-lead .button { margin-top: 22px; }
+    .github-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .repo-card { min-height: 210px; }
+    .repo-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
+    .github-fallback { color: var(--muted); font-size: 14px; }
+    .github-fallback a { color: var(--bright-green); text-decoration: underline; text-underline-offset: 3px; }
+    .links-copy { margin-top: 18px; }
+
+    @media (max-width: 850px) {
+      .github-grid { grid-template-columns: 1fr 1fr; }
+      .github-grid .repo-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .github-grid { grid-template-columns: 1fr; }
+      .github-grid .repo-card:last-child { grid-column: auto; }
+      .terminal-form .prompt { display: none; }
+    }
+
     @media (max-width: 850px) {
       .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px; }
@@ -369,6 +545,7 @@
   </style>
 </head>
 <body>
+  <div id="scrollProgress" aria-hidden="true"></div>
   <nav class="site-header" aria-label="Primary navigation">
     <div class="wrap">
       <a class="logo" href="#top" aria-label="KRYV-NEXUS home">KRYV-NEXUS</a>
@@ -379,10 +556,12 @@
             <a href="#story">01 · Story</a>
             <a href="#about">02 · About</a>
             <a href="#projects">03 · Selected work</a>
-            <a href="#research">04 · Research direction</a>
-            <a href="#capabilities">05 · Capabilities</a>
-            <a href="#foundation">06 · Foundation</a>
-            <a href="#links">07 · Links</a>
+            <a href="#now">04 · Currently building</a>
+            <a href="#research">05 · Research direction</a>
+            <a href="#capabilities">06 · Capabilities</a>
+            <a href="#foundation">07 · Foundation</a>
+            <a href="#links">08 · Links</a>
+            <a href="#github">09 · GitHub activity</a>
           </div>
         </div>
       </div>
@@ -404,6 +583,8 @@
             <p class="terminal-command">emmad@kryv-nexus:~$ cat role.txt</p>
             <p class="hero-lead" aria-hidden="true"><span id="typedIntro"></span><span class="typed-cursor" aria-hidden="true"></span></p>
             <span class="sr-only">Founder &amp; Owner of KRYV-NEXUS Technologies. I design, code, test, and launch fast, private tools from Pakistan.</span>
+            <p class="terminal-command">emmad@kryv-nexus:~$ cat status.txt</p>
+            <span class="availability">Available for collaboration &amp; new projects</span>
             <div class="hero-meta">
               <span>Islamabad / Rawalpindi</span>
               <span>Pakistan</span>
@@ -411,6 +592,29 @@
             <div class="buttons">
               <a class="button primary" href="#projects">View Projects <span class="external-arrow" aria-hidden="true"></span></a>
               <a class="button" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">GitHub <span class="external-arrow" aria-hidden="true"></span></a>
+              <button class="button" id="copyEmailBtn" type="button" data-copy-email>Copy Email</button>
+              <a class="button" href="resume.html">Résumé <span class="external-arrow" aria-hidden="true"></span></a>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+            <div class="interactive-terminal">
+              <p class="terminal-command">emmad@kryv-nexus:~$ ./explore --interactive</p>
+              <div class="terminal-output" id="terminalOutput" aria-live="polite" aria-label="Terminal output">
+                <p>Type <span class="echo">help</span> below, or tap a command.</p>
+              </div>
+              <form class="terminal-form" id="terminalForm">
+                <label class="prompt" for="terminalInput">emmad@kryv-nexus:~$</label>
+                <input id="terminalInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type a command — try help" aria-label="Type a terminal command">
+              </form>
+              <div class="terminal-chips" aria-label="Terminal command shortcuts">
+                <button class="command-chip" type="button" data-command="help">help</button>
+                <button class="command-chip" type="button" data-command="about">about</button>
+                <button class="command-chip" type="button" data-command="projects">projects</button>
+                <button class="command-chip" type="button" data-command="now">now</button>
+                <button class="command-chip" type="button" data-command="research">research</button>
+                <button class="command-chip" type="button" data-command="contact">contact</button>
+                <button class="command-chip" type="button" data-command="email">email</button>
+                <button class="command-chip" type="button" data-command="clear">clear</button>
+              </div>
             </div>
           </div>
         </div>
@@ -451,7 +655,10 @@
     <section class="section" id="about">
       <div class="wrap about-grid">
         <figure class="portrait reveal">
-          <img src="profile.jpg" alt="Emmad Safdar outdoors near a stream and rocks">
+          <picture>
+            <source srcset="profile.webp" type="image/webp">
+            <img src="profile.jpg" width="768" height="1024" loading="lazy" decoding="async" alt="Emmad Safdar outdoors near a stream and rocks">
+          </picture>
           <figcaption class="portrait-label">EMMAD SAFDAR · ISLAMABAD</figcaption>
         </figure>
         <div class="about-copy reveal">
@@ -477,7 +684,23 @@
               <span class="status">In Development</span>
             </div>
             <h3>Kryvnox-VPN</h3>
-            <p>A fast, secure VPN focused on practical privacy. Built around WireGuard for low overhead, strong performance, and everyday use.</p>
+            <p>Experimental Flutter VPN client for Android with manual WireGuard setup, automatic public-config discovery, and sing-box-powered three-hop routing.</p>
+            <div class="stack-tags">
+              <span class="stack-tag">Flutter</span>
+              <span class="stack-tag">Dart</span>
+              <span class="stack-tag">WireGuard</span>
+              <span class="stack-tag">sing-box</span>
+              <span class="stack-tag">Android</span>
+            </div>
+            <a class="project-link" href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">View on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
+            <form class="waitlist-form" id="waitlistForm">
+              <label for="waitlistEmail">Get Kryvnox-VPN launch updates</label>
+              <div class="waitlist-row">
+                <input id="waitlistEmail" type="email" required placeholder="you@example.com" aria-label="Email address for Kryvnox-VPN updates">
+                <button type="submit">Notify Me</button>
+              </div>
+              <p class="waitlist-note">Opens your mail app — no data is stored on this site.</p>
+            </form>
             <span class="project-number">PROJECT 01</span>
           </article>
           <article class="project-card reveal">
@@ -487,6 +710,12 @@
             </div>
             <h3>Kryvnara OS</h3>
             <p>An experimental privacy-focused operating system concept exploring a more intentional, controlled computing environment.</p>
+            <div class="stack-tags">
+              <span class="stack-tag">Linux</span>
+              <span class="stack-tag">OS Concepts</span>
+              <span class="stack-tag">Privacy-first Design</span>
+            </div>
+            <a class="project-link" href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">Follow on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
             <span class="project-number">PROJECT 02</span>
           </article>
           <article class="project-card reveal">
@@ -496,8 +725,38 @@
             </div>
             <h3>Privacy Network Research</h3>
             <p>Original research into whether a VPN alone protects identity, and how distributed volunteer networks might improve network resilience and privacy.</p>
+            <div class="stack-tags">
+              <span class="stack-tag">DNS</span>
+              <span class="stack-tag">Fingerprinting</span>
+              <span class="stack-tag">VPN Research</span>
+              <span class="stack-tag">Mesh Networks</span>
+            </div>
+            <a class="project-link" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">Research profile (ORCID) <span class="external-arrow" aria-hidden="true"></span></a>
             <span class="project-number">PROJECT 03</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="now">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">— Currently Building</p>
+          <h2>What I am working on now.</h2>
+        </div>
+        <div class="now-panel reveal">
+          <div class="now-item">
+            <div><strong>Kryvnox-VPN</strong> <span>— Flutter / WireGuard Android client, actively developed on GitHub</span></div>
+            <span class="status">In Development</span>
+          </div>
+          <div class="now-item">
+            <div><strong>Kryvnara OS</strong> <span>— privacy-focused operating system concept</span></div>
+            <span class="status">Concept</span>
+          </div>
+          <div class="now-item">
+            <div><strong>Privacy Network Research</strong> <span>— DNS leaks, fingerprinting &amp; volunteer mesh networks</span></div>
+            <span class="status">Research</span>
+          </div>
         </div>
       </div>
     </section>
@@ -508,6 +767,7 @@
           <p class="eyebrow">— Research Direction</p>
           <h2>Privacy is more than an IP address.</h2>
           <p>Changing an IP address may improve location privacy, but it does not automatically stop every form of exposure. DNS requests, device fingerprints, time zone settings, mobile identifiers, and network behavior can still reveal useful context. I am researching whether volunteer mesh and residential networks could distribute traffic responsibly, while keeping clear limits around identity, consent, legal accountability, and network safety.</p>
+          <a class="button" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">Read my ORCID profile <span class="external-arrow" aria-hidden="true"></span></a>
         </div>
         <div class="research-points">
           <article class="research-point reveal">
@@ -627,6 +887,21 @@
             <strong>Email <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
         </div>
+        <div class="links-copy">
+          <button class="button" type="button" data-copy-email>Copy Email Address</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="github">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">— GitHub Activity</p>
+          <h2>Latest from GitHub.</h2>
+        </div>
+        <div class="github-grid" id="githubGrid">
+          <p class="github-fallback">Loading latest repositories… see them directly on <a href="https://github.com/emmadleo9?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -637,6 +912,8 @@
       <p>Built by Emmad Safdar</p>
     </div>
   </footer>
+
+  <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
   <script>
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -700,6 +977,246 @@
     navDropdown.querySelectorAll(".dropdown-menu a").forEach((link) => {
       link.addEventListener("click", () => setDropdownOpen(false));
     });
+
+    const EMAIL = "emmadsafdar79@gmail.com";
+
+    const copyEmail = async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(EMAIL);
+          return true;
+        }
+        throw new Error("Clipboard API unavailable");
+      } catch (error) {
+        const textarea = document.createElement("textarea");
+        textarea.value = EMAIL;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "absolute";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch (copyError) { copied = false; }
+        textarea.remove();
+        return copied;
+      }
+    };
+
+    document.querySelectorAll("[data-copy-email]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const copied = await copyEmail();
+        const feedback = document.getElementById("copyFeedback");
+        const originalText = button.textContent;
+        button.textContent = copied ? "Copied ✓" : EMAIL;
+        if (feedback) feedback.textContent = copied ? `Copied: ${EMAIL}` : `Copy failed — my email is ${EMAIL}`;
+        window.setTimeout(() => { button.textContent = originalText; }, 2200);
+      });
+    });
+
+    const scrollProgress = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTop");
+    const updateScrollUI = () => {
+      const root = document.documentElement;
+      const maxScroll = root.scrollHeight - root.clientHeight;
+      const scrollY = root.scrollTop || document.body.scrollTop;
+      scrollProgress.style.width = maxScroll > 0 ? `${(scrollY / maxScroll) * 100}%` : "0%";
+      backToTop.classList.toggle("visible", scrollY > 480);
+    };
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+
+    const waitlistForm = document.getElementById("waitlistForm");
+    if (waitlistForm) {
+      waitlistForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const visitorEmail = document.getElementById("waitlistEmail").value.trim();
+        if (!visitorEmail) return;
+        const subject = encodeURIComponent("Kryvnox-VPN launch updates");
+        const body = encodeURIComponent(`Please notify me about Kryvnox-VPN launches.\n\nMy email: ${visitorEmail}`);
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      });
+    }
+
+    const terminalOutput = document.getElementById("terminalOutput");
+    const terminalForm = document.getElementById("terminalForm");
+    const terminalInput = document.getElementById("terminalInput");
+    const commandHistory = [];
+    let historyIndex = -1;
+
+    const scrollTerminal = () => { terminalOutput.scrollTop = terminalOutput.scrollHeight; };
+    const appendLine = (text, className) => {
+      const line = document.createElement("p");
+      if (className) line.className = className;
+      line.textContent = text;
+      terminalOutput.appendChild(line);
+      scrollTerminal();
+    };
+    const appendHTMLLine = (html) => {
+      const line = document.createElement("p");
+      line.innerHTML = html;
+      terminalOutput.appendChild(line);
+      scrollTerminal();
+    };
+
+    const runCommand = (rawCommand) => {
+      const typed = rawCommand.trim();
+      const command = typed.toLowerCase();
+      appendLine(`emmad@kryv-nexus:~$ ${typed}`, "echo");
+      if (!command) return;
+      switch (command) {
+        case "clear":
+          terminalOutput.textContent = "";
+          return;
+        case "help":
+          appendLine("Available commands:\n  help ..... show this list\n  about .... who is Emmad Safdar\n  projects . selected work\n  now ...... what I am building now\n  research . privacy research direction\n  contact .. socials & links\n  email .... copy my email address\n  vpn ...... Kryvnox-VPN on GitHub\n  resume ... open my résumé\n  whoami ... print identity\n  clear .... clear the terminal");
+          break;
+        case "whoami":
+          appendLine("Emmad Safdar — Founder & Owner of KRYV-NEXUS Technologies.");
+          break;
+        case "about":
+          appendLine("Indie developer and one-man company in Islamabad / Rawalpindi, Pakistan. I design, code, test, and launch fast, private tools — made in Pakistan, for Pakistan.");
+          appendHTMLLine('<a href="#about">→ Read the About section</a>');
+          break;
+        case "projects":
+          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Privacy Network Research");
+          appendHTMLLine('<a href="#projects">→ See selected work</a>');
+          break;
+        case "now":
+          appendLine("Building Kryvnox-VPN · Exploring Kryvnara OS · Researching privacy beyond a VPN.");
+          appendHTMLLine('<a href="#now">→ Currently building</a>');
+          break;
+        case "research":
+          appendLine("Privacy is more than an IP address — DNS requests, fingerprinting, and network behaviour can still reveal context.");
+          appendHTMLLine('<a href="#research">→ Research direction</a> · <a href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">ORCID profile</a>');
+          break;
+        case "contact":
+        case "socials":
+        case "links":
+          appendHTMLLine('<a href="#links">→ All links</a> · <a href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/emmad-safdar-a907b42a6" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://www.instagram.com/cinder.walker" target="_blank" rel="noopener noreferrer">Instagram</a>');
+          break;
+        case "email":
+          copyEmail().then((copied) => appendLine(copied ? `Copied: ${EMAIL}` : `My email is ${EMAIL}`));
+          break;
+        case "vpn":
+        case "kryvnox":
+          appendLine("Opening Kryvnox-VPN on GitHub…");
+          window.open("https://github.com/emmadleo9/Kryvnox_VPN", "_blank", "noopener");
+          break;
+        case "resume":
+        case "cv":
+          appendLine("Opening résumé…");
+          window.open("resume.html", "_blank", "noopener");
+          break;
+        case "sudo":
+        case "sudo make me a sandwich":
+          appendLine("[sudo] permission denied: nice try.");
+          break;
+        default:
+          if (command.startsWith("sudo")) {
+            appendLine("[sudo] permission denied: nice try.");
+          } else {
+            appendLine(`command not found: ${command} — type 'help' for available commands.`);
+          }
+      }
+      while (terminalOutput.children.length > 60 && terminalOutput.firstElementChild) {
+        terminalOutput.firstElementChild.remove();
+      }
+    };
+
+    terminalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = terminalInput.value;
+      if (value.trim()) {
+        commandHistory.push(value.trim());
+        historyIndex = commandHistory.length;
+      }
+      runCommand(value);
+      terminalInput.value = "";
+    });
+
+    terminalInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowUp" && commandHistory.length) {
+        event.preventDefault();
+        historyIndex = Math.max(0, historyIndex - 1);
+        terminalInput.value = commandHistory[historyIndex];
+      } else if (event.key === "ArrowDown" && commandHistory.length) {
+        event.preventDefault();
+        historyIndex = Math.min(commandHistory.length, historyIndex + 1);
+        terminalInput.value = historyIndex >= commandHistory.length ? "" : commandHistory[historyIndex];
+      }
+    });
+
+    document.querySelectorAll(".command-chip").forEach((chip) => {
+      chip.addEventListener("click", () => runCommand(chip.dataset.command));
+    });
+
+    const githubGrid = document.getElementById("githubGrid");
+    if (githubGrid && "fetch" in window) {
+      const controller = "AbortController" in window ? new AbortController() : null;
+      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 8000) : null;
+      const fetchOptions = controller ? { signal: controller.signal } : undefined;
+      fetch("https://api.github.com/users/emmadleo9/repos?sort=pushed&per_page=6", fetchOptions)
+        .then((response) => {
+          if (timeoutId) window.clearTimeout(timeoutId);
+          if (!response.ok) throw new Error(`GitHub API responded ${response.status}`);
+          return response.json();
+        })
+        .then((repos) => {
+          if (!Array.isArray(repos) || repos.length === 0) throw new Error("No repositories returned");
+          githubGrid.textContent = "";
+          repos.slice(0, 6).forEach((repo) => {
+            const card = document.createElement("article");
+            card.className = "project-card repo-card reveal visible";
+            const meta = document.createElement("div");
+            meta.className = "project-meta";
+            const type = document.createElement("span");
+            type.className = "project-type";
+            type.textContent = repo.fork ? "Fork" : "Repository";
+            const language = document.createElement("span");
+            language.className = "project-type";
+            language.textContent = repo.language || "";
+            meta.append(type, language);
+            const title = document.createElement("h3");
+            title.textContent = String(repo.name || "Repository").replaceAll("_", "-");
+            const description = document.createElement("p");
+            description.textContent = repo.description || "No description yet.";
+            const link = document.createElement("a");
+            link.className = "project-link";
+            link.href = repo.html_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.append(document.createTextNode("View on GitHub "));
+            const arrow = document.createElement("span");
+            arrow.className = "external-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            link.appendChild(arrow);
+            const repoMeta = document.createElement("div");
+            repoMeta.className = "repo-meta";
+            const updated = document.createElement("span");
+            updated.className = "stack-tag";
+            const updatedDate = repo.pushed_at ? new Date(repo.pushed_at) : null;
+            updated.textContent = updatedDate && !Number.isNaN(updatedDate.getTime())
+              ? `Updated ${updatedDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`
+              : "Recently updated";
+            repoMeta.appendChild(updated);
+            if (repo.stargazers_count > 0) {
+              const stars = document.createElement("span");
+              stars.className = "stack-tag";
+              stars.textContent = `★ ${repo.stargazers_count}`;
+              repoMeta.appendChild(stars);
+            }
+            card.append(meta, title, description, link, repoMeta);
+            githubGrid.appendChild(card);
+          });
+        })
+        .catch(() => {
+          if (timeoutId) window.clearTimeout(timeoutId);
+          githubGrid.innerHTML = '<p class="github-fallback">Could not load live activity right now — see my repositories on <a href="https://github.com/emmadleo9?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
+        });
+    }
   </script>
 </body>
 </html>

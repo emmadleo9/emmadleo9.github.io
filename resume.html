@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Résumé of Emmad Safdar, founder and owner of KRYV-NEXUS Technologies.">
+  <title>Emmad Safdar — Résumé</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='30' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%2322ff88' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #050505;
+      --surface: #080a08;
+      --green: #4ade80;
+      --bright-green: #22ff88;
+      --text: #d3ded5;
+      --muted: #a4b5a8;
+      --border: #245436;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font-size: 15px; line-height: 1.7; }
+    a { color: var(--bright-green); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 3px; }
+    .wrap { width: min(880px, calc(100% - 40px)); margin-inline: auto; padding: 48px 0 64px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .actions a, .actions button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 9px 15px;
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--bright-green);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .actions a:hover, .actions button:hover { background: #0c1a10; }
+    .sheet { border: 1px solid var(--border); background: var(--surface); padding: clamp(24px, 6vw, 48px); }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 0 0 6px; color: var(--bright-green); font-size: clamp(30px, 6vw, 46px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.25; }
+    h2 { margin: 34px 0 12px; color: var(--bright-green); font-size: 20px; font-weight: 500; letter-spacing: -0.03em; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .role { color: var(--text); font-size: 16px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 13px; }
+    .contact a { text-decoration: none; }
+    .contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 10px; }
+    li strong { color: var(--text); font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 4px 9px; border: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+    @media print {
+      body { background: #fff; color: #111; }
+      .wrap { width: 100%; padding: 0; }
+      .actions { display: none; }
+      .sheet { border: 0; background: #fff; padding: 0; }
+      h1, h2 { color: #111; }
+      p, ul { color: #333; }
+      .role, li strong { color: #111; }
+      .eyebrow { color: #333; }
+      a { color: #111; text-decoration: underline; }
+      .tag { border-color: #999; color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="actions">
+      <a href="index.html">← Back to site</a>
+      <button type="button" id="printBtn">Print / Save as PDF</button>
+    </div>
+    <article class="sheet">
+      <p class="eyebrow">Résumé · KRYV-NEXUS Technologies</p>
+      <h1>Emmad Safdar</h1>
+      <p class="role">Founder &amp; Owner, KRYV-NEXUS Technologies — Islamabad / Rawalpindi, Pakistan</p>
+      <p>Independent developer and one-man company. I design, code, test, and launch fast, private tools from Pakistan — technology that is fast, private, understandable, and useful. Made in Pakistan, for Pakistan, while aiming beyond our borders.</p>
+      <nav class="contact" aria-label="Contact and profiles">
+        <a href="mailto:emmadsafdar79@gmail.com">emmadsafdar79@gmail.com</a>
+        <a href="https://emmadleo9.github.io" target="_blank" rel="noopener noreferrer">emmadleo9.github.io</a>
+        <a href="https://github.com/emmadleo9" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/emmad-safdar-a907b42a6" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">ORCID</a>
+      </nav>
+
+      <h2>Selected Work</h2>
+      <ul>
+        <li><strong>Kryvnox-VPN</strong> — Experimental Flutter VPN client for Android with manual WireGuard setup, automatic public-config discovery, and sing-box-powered three-hop routing. <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">github.com/emmadleo9/Kryvnox_VPN</a></li>
+        <li><strong>Kryvnara OS</strong> — Privacy-focused operating system concept exploring a more intentional, controlled computing environment.</li>
+        <li><strong>Privacy Network Research</strong> — Original research on whether a VPN alone protects identity, including DNS leaks, fingerprinting, and volunteer mesh networks. <a href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">ORCID profile</a></li>
+      </ul>
+
+      <h2>Capabilities</h2>
+      <div class="tags">
+        <span class="tag">WireGuard VPN</span>
+        <span class="tag">VPN &amp; Networking</span>
+        <span class="tag">Privacy Research</span>
+        <span class="tag">DNS &amp; Fingerprinting</span>
+        <span class="tag">Linux Shell / Bash</span>
+        <span class="tag">Kali Linux</span>
+        <span class="tag">Operating System Concepts</span>
+        <span class="tag">Web Development</span>
+        <span class="tag">GitHub Pages</span>
+        <span class="tag">App Development</span>
+        <span class="tag">UI / Product Design</span>
+        <span class="tag">Debugging &amp; Testing</span>
+        <span class="tag">Rapid Prototyping</span>
+        <span class="tag">Hardware DIY</span>
+      </div>
+
+      <h2>Familiar with these Coding Languages</h2>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">Rust</span>
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
+        <span class="tag">C#</span>
+        <span class="tag">Kotlin</span>
+        <span class="tag">Dart</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Python</span>
+      </div>
+    </article>
+  </main>
+  <script>
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
