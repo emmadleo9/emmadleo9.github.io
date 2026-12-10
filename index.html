@@ -52,8 +52,8 @@
       font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
     body {
       min-width: 320px;
       margin: 0;
@@ -71,11 +71,11 @@
     .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
     .site-header {
       position: fixed;
-      z-index: 10;
+      z-index: 30;
       inset: 0 0 auto;
       height: 64px;
       border-bottom: 1px solid var(--border);
-      background: rgba(5, 5, 5, 0.96);
+      background: #050505;
     }
     .site-header .wrap {
       display: flex;
@@ -112,7 +112,6 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.16s ease, visibility 0.16s ease;
     }
     .dropdown.open .dropdown-menu {
       opacity: 1;
@@ -344,8 +343,6 @@
     footer p { margin: 0; }
 
     .reveal { opacity: 1; }
-    .js .reveal { opacity: 0; transition: opacity 0.6s ease; }
-    .js .reveal.visible { opacity: 1; }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -361,7 +358,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 20;
+      z-index: 40;
       width: 0;
       height: 3px;
       background: var(--bright-green);
@@ -382,7 +379,6 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease, visibility 0.18s ease;
     }
     #backToTop.visible { opacity: 1; visibility: visible; pointer-events: auto; }
     #backToTop:hover { background: #0c1a10; }
@@ -404,9 +400,7 @@
       border-radius: 50%;
       background: var(--bright-green);
       content: "";
-      animation: availability-pulse 1.8s ease-in-out infinite;
     }
-    @keyframes availability-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
     .interactive-terminal { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
     .terminal-output { max-height: 238px; margin-bottom: 14px; overflow-y: auto; color: var(--muted); font-size: 13px; }
     .terminal-output p { margin: 0 0 9px; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -540,7 +534,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
-      .js .reveal { opacity: 1; transition: none; }
     }
   </style>
 </head>
@@ -939,20 +932,6 @@
       typedIntro.textContent = introText;
     } else {
       typeText(typedName, "Emmad Safdar", 85, () => typeText(typedIntro, introText, 18));
-    }
-
-    if ("IntersectionObserver" in window && !prefersReducedMotion) {
-      document.documentElement.classList.add("js");
-      const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
-
-      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
     }
 
     const navDropdown = document.getElementById("navDropdown");
