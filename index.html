@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background:#000000">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -682,10 +682,10 @@
     }
   </style>
 </head>
-<body class="boot-locked">
+<body class="boot-locked" style="background:#000000">
   <div id="bootOverlay" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
     <div class="boot-box">
-      <img class="boot-loop-img" src="images/boot-loop.gif" width="220" height="220" alt="" aria-hidden="true" fetchpriority="high">
+      <img class="boot-loop-img" src="images/boot-loop.gif" width="220" height="220" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <p class="boot-logo" id="bootTitle">KRYV-NEXUS</p>
       <div class="boot-text" aria-hidden="true">
         <p>emmad@kryv-nexus:~$ ./boot --portfolio</p>
@@ -729,7 +729,7 @@
             <span>emmad@kryv-nexus: ~</span>
           </div>
           <div class="terminal-body">
-            <img class="hero-banner" src="images/hero-banner.gif" width="640" height="272" alt="Emmad Safdar — KRYV-NEXUS Technologies" fetchpriority="high">
+            <img class="hero-banner" src="images/hero-banner.gif" width="640" height="272" alt="Emmad Safdar — KRYV-NEXUS Technologies" loading="lazy" decoding="async">
             <p class="eyebrow hero-kicker">● Independent technology studio</p>
             <p class="terminal-command">emmad@kryv-nexus:~$ whoami</p>
             <h1 class="hero-title" aria-label="Emmad Safdar"><span id="typedName" aria-hidden="true"></span><span class="typed-cursor" aria-hidden="true"></span></h1>
@@ -1106,7 +1106,7 @@
       <ol class="playlist" id="playlist" aria-label="Offline playlist"></ol>
     </div>
   </div>
-  <audio id="audioPlayer" preload="metadata"></audio>
+  <audio id="audioPlayer" preload="none"></audio>
 
   <button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
@@ -1466,7 +1466,6 @@
           button.removeAttribute("aria-current");
         }
       });
-      audioPlayer.load();
       if (autoplay) audioPlayer.play().catch(() => {});
       updatePlayIcon();
     };
