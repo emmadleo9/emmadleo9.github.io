@@ -36,7 +36,7 @@
       "https://orcid.org/0009-0006-3514-0136",
       "https://www.instagram.com/cinder.walker"
     ],
-    "knowsAbout": ["WireGuard VPN", "Kryvnox-VPN", "Privacy Research", "HTML", "Rust", "C", "C++", "C#", "Kotlin", "Dart", "JavaScript", "Python"]
+    "knowsAbout": ["WireGuard VPN", "Kryvnox-VPN", "Kryvcord", "Privacy Research", "HTML", "Rust", "C", "C++", "C#", "Kotlin", "Dart", "JavaScript", "Python"]
   }
   </script>
   <style>
@@ -862,6 +862,7 @@
               <span class="stack-tag">Android</span>
             </div>
             <a class="project-link" href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">View on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
+            <a class="project-link" href="https://github.com/emmadleo9/Kryvnox_VPN/releases/latest" target="_blank" rel="noopener noreferrer">Latest release: v1.5.1 · Windows <span class="external-arrow" aria-hidden="true"></span></a>
             <form class="waitlist-form" id="waitlistForm">
               <label for="waitlistEmail">Get Kryvnox-VPN launch updates</label>
               <div class="waitlist-row">
@@ -889,6 +890,22 @@
           </article>
           <article class="project-card reveal">
             <div class="project-meta">
+              <span class="project-type">Discord Client Mod</span>
+              <span class="status">In Development</span>
+            </div>
+            <h3>Kryvcord</h3>
+            <p>Custom Discord client mod built on Vencord, tailored for Discord Phoenix — custom plugins, theme tweaks, privacy hardening, and quality-of-life patches for a smoother, more personal Discord experience.</p>
+            <div class="stack-tags">
+              <span class="stack-tag">Rust</span>
+              <span class="stack-tag">Vencord</span>
+              <span class="stack-tag">Discord Phoenix</span>
+              <span class="stack-tag">Privacy Hardening</span>
+            </div>
+            <a class="project-link" href="https://github.com/emmadleo9/Kryvcord" target="_blank" rel="noopener noreferrer">View on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
+            <span class="project-number">PROJECT 03</span>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-meta">
               <span class="project-type">Privacy Research</span>
               <span class="status">Research</span>
             </div>
@@ -901,7 +918,7 @@
               <span class="stack-tag">Mesh Networks</span>
             </div>
             <a class="project-link" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">Research profile (ORCID) <span class="external-arrow" aria-hidden="true"></span></a>
-            <span class="project-number">PROJECT 03</span>
+            <span class="project-number">PROJECT 04</span>
           </article>
         </div>
       </div>
@@ -915,12 +932,16 @@
         </div>
         <div class="now-panel reveal">
           <div class="now-item">
-            <div><strong>Kryvnox-VPN</strong> <span>— Flutter / WireGuard Android client, actively developed on GitHub</span></div>
+            <div><strong>Kryvnox-VPN</strong> <span>— Flutter / WireGuard Android client · latest release v1.5.1 (Windows)</span></div>
             <span class="status">In Development</span>
           </div>
           <div class="now-item">
             <div><strong>Kryvnara OS</strong> <span>— privacy-focused operating system concept</span></div>
             <span class="status">Concept</span>
+          </div>
+          <div class="now-item">
+            <div><strong>Kryvcord</strong> <span>— custom Discord client mod (Vencord) with privacy hardening</span></div>
+            <span class="status">In Development</span>
           </div>
           <div class="now-item">
             <div><strong>Privacy Network Research</strong> <span>— DNS leaks, fingerprinting &amp; volunteer mesh networks</span></div>
@@ -1310,7 +1331,7 @@
           terminalOutput.textContent = "";
           return;
         case "help":
-          appendLine("Available commands:\n  help ..... show this list\n  about .... who is Emmad Safdar\n  projects . selected work\n  now ...... what I am building now\n  research . privacy research direction\n  contact .. socials & links\n  email .... copy my email address\n  vpn ...... Kryvnox-VPN on GitHub\n  resume ... open my résumé\n  whoami ... print identity\n  clear .... clear the terminal");
+          appendLine("Available commands:\n  help ..... show this list\n  about .... who is Emmad Safdar\n  projects . selected work\n  now ...... what I am building now\n  research . privacy research direction\n  contact .. socials & links\n  email .... copy my email address\n  vpn ...... Kryvnox-VPN on GitHub\n  kryvcord . Kryvcord on GitHub\n  resume ... open my résumé\n  whoami ... print identity\n  clear .... clear the terminal");
           break;
         case "whoami":
           appendLine("Emmad Safdar — Founder & Owner of KRYV-NEXUS Technologies.");
@@ -1321,7 +1342,7 @@
           appendHTMLLine('<a href="#about">→ Read the About section</a>');
           break;
         case "projects":
-          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Privacy Network Research");
+          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Kryvcord — custom Discord client mod (Vencord)\n04 · Privacy Network Research");
           appendHTMLLine('<a href="#projects">→ See selected work</a>');
           break;
         case "now":
@@ -1344,6 +1365,10 @@
         case "kryvnox":
           appendLine("Opening Kryvnox-VPN on GitHub…");
           window.open("https://github.com/emmadleo9/Kryvnox_VPN", "_blank", "noopener");
+          break;
+        case "kryvcord":
+          appendLine("Opening Kryvcord on GitHub…");
+          window.open("https://github.com/emmadleo9/Kryvcord", "_blank", "noopener");
           break;
         case "resume":
         case "cv":
@@ -1406,7 +1431,7 @@
         })
         .then((repos) => {
           if (!Array.isArray(repos) || repos.length === 0) throw new Error("No repositories returned");
-          const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "emmadleo9.github.io"];
+          const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "kryvcord", "emmadleo9.github.io"];
           const kryvnexusRepos = repos.filter((repo) => {
             if (repo.fork) return false;
             const repoName = String(repo.name || "").toLowerCase();
