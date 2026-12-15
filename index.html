@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://emmadleo9.github.io/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='30' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%2322ff88' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
   {
@@ -342,21 +342,6 @@
       color: var(--green);
       font-size: clamp(16px, 2.5vw, 22px);
       text-align: center;
-    }
-    .e-terminal { max-width: 760px; margin: 60px auto 0; background: #0a0a0c; border: 1px solid #ffb6d9; border-radius: 12px; overflow: hidden; box-shadow: 0 0 30px rgba(255, 182, 217, 0.25); font-family: "JetBrains Mono", monospace; text-align: left; }
-    .e-terminal .e-bar { background: #151318; padding: 10px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #2a222b; }
-    .e-terminal .dot { width: 11px; height: 11px; border-radius: 50%; background: #3a323d; flex: none; }
-    .e-terminal .dot.pink { background: #ffb6d9; }
-    .e-terminal .e-title { color: #ffb6d9; font-size: 13px; margin-left: 8px; }
-    .e-terminal .e-body { padding: 22px; min-height: 130px; }
-    .e-terminal .prompt { color: #ffb6d9; font-weight: bold; }
-    .e-terminal .cmd { color: #e8e3ea; font-size: 14px; }
-    .e-terminal .e-quote { margin-top: 14px; color: #ffd7ea; font-family: "Dancing Script", cursive; font-size: 32px; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
-    .e-terminal .cursor { color: #ffb6d9; font-family: "JetBrains Mono", monospace; font-size: 24px; animation: e-blink 1s infinite; }
-    @keyframes e-blink { 50% { opacity: 0; } }
-    @media (max-width: 600px) {
-      .e-terminal .e-body { padding: 18px; }
-      .e-terminal .e-quote { font-size: 26px; }
     }
 
     footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
@@ -1065,16 +1050,6 @@
           </article>
         </div>
         <p class="foundation-thanks reveal">You all are my backbone hats off to you all.</p>
-        <div class="e-terminal reveal">
-          <div class="e-bar">
-            <span class="dot pink"></span><span class="dot"></span><span class="dot"></span>
-            <span class="e-title">emmad@kryvnexus: ~/quotes</span>
-          </div>
-          <div class="e-body">
-            <div><span class="prompt">&gt;</span> <span class="cmd">quotes --from emmad</span></div>
-            <div class="e-quote"><span id="evelyn-quote"></span><span class="cursor">|</span></div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1669,56 +1644,6 @@
         window.setTimeout(() => bootOverlay.remove(), 700);
       }, 1500);
     });
-
-    // evelyn-quote : private name, public sees only quotes from emmad
-    {
-      const evelynQuotes = [
-        "Some people don't build the project. They become the reason it was finished.",
-        "Not every name in the credits wrote code. Some kept the coder going.",
-        "Behind every finished build is a person who believed before it worked.",
-        "Every system needs a constant. Mine has a name I don't publish.",
-        "This portfolio is public. The reason behind it isn't.",
-        "For E. - you know which lines are yours.",
-        "Some support is loud. The best kind is quiet and constant.",
-        "Every version of me has one unchanged variable.",
-        "Built by Emmad. Backed by E.",
-        "E is not a variable. E is the constant.",
-        "Quiet support creates loud results.",
-        "She saw the draft and treated it like the final.",
-        "Forever grateful, publicly silent."
-      ];
-      let qi = Math.floor(Math.random() * evelynQuotes.length);
-      const el = document.getElementById("evelyn-quote");
-      if (el && prefersReducedMotion) {
-        el.textContent = evelynQuotes[qi];
-      } else if (el) {
-        function typeQuote() {
-          const text = evelynQuotes[qi];
-          let i = 0;
-          el.textContent = "";
-          const t = setInterval(() => {
-            el.textContent = text.slice(0, ++i);
-            if (i >= text.length) {
-              clearInterval(t);
-              setTimeout(eraseQuote, 4000);
-            }
-          }, 40);
-        }
-        function eraseQuote() {
-          let text = el.textContent;
-          const e = setInterval(() => {
-            text = text.slice(0, -1);
-            el.textContent = text;
-            if (!text.length) {
-              clearInterval(e);
-              qi = (qi + 1) % evelynQuotes.length;
-              typeQuote();
-            }
-          }, 14);
-        }
-        typeQuote();
-      }
-    }
   </script>
 </body>
 </html>
