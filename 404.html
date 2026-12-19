@@ -117,21 +117,20 @@
     }
     .external-arrow::before {
       top: 50%;
-      left: 0.06em;
+      left: 0;
       width: 0.72em;
       border-top: 1px solid currentColor;
-      transform: translate(0, -50%) rotate(-45deg);
-      transform-origin: left center;
+      transform: translate(0, -50%);
     }
     .external-arrow::after {
-      top: 0.10em;
-      right: 0.10em;
-      width: 0.28em;
-      height: 0.28em;
-      border-top: 1px solid currentColor;
-      border-right: 1px solid currentColor;
-      transform: rotate(-45deg);
-      transform-origin: center;
+      top: 50%;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-top: 0.2em solid transparent;
+      border-bottom: 0.2em solid transparent;
+      border-left: 0.32em solid currentColor;
+      transform: translate(0, -50%);
     }
 
     .terminal-hint {
