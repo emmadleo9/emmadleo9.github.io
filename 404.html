@@ -106,19 +106,32 @@
     .external-arrow {
       position: relative;
       display: inline-block;
-      width: 0.8em;
-      height: 0.8em;
+      width: 1em;
+      height: 1em;
       margin-left: 0.1em;
-      color: var(--bright-green);
+      color: currentColor;
     }
-    .external-arrow::before, .external-arrow::after { position: absolute; content: ""; }
+    .external-arrow::before, .external-arrow::after {
+      position: absolute;
+      content: "";
+    }
     .external-arrow::before {
-      top: 0.05em; right: 0.05em; width: 0.42em; height: 0.42em;
-      border-top: 1px solid currentColor; border-right: 1px solid currentColor;
+      top: 50%;
+      left: 0.06em;
+      width: 0.72em;
+      border-top: 1px solid currentColor;
+      transform: translate(0, -50%) rotate(-45deg);
+      transform-origin: left center;
     }
     .external-arrow::after {
-      top: 0.12em; left: 0; width: 0.68em; border-top: 1px solid currentColor;
-      transform: rotate(-45deg); transform-origin: center;
+      top: 0.10em;
+      right: 0.10em;
+      width: 0.28em;
+      height: 0.28em;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: rotate(-45deg);
+      transform-origin: center;
     }
 
     .terminal-hint {
