@@ -692,6 +692,16 @@
         0 1px 0 #000000;
     }
     #backToTop:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 3px; }
+    #risingLines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: #000000;
+      display: block;
+    }
     button.button { font: inherit; background: transparent; cursor: pointer; }
     .availability {
       display: inline-flex;
@@ -852,6 +862,7 @@
   </style>
 </head>
 <body class="boot-locked" style="background:#000000">
+  <canvas id="risingLines"></canvas>
   <div id="bootOverlay" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
     <div class="boot-box">
       <img class="boot-loop-img" src="images/boot-loop.gif" width="220" height="220" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1838,6 +1849,229 @@
         window.setTimeout(() => bootOverlay.remove(), 700);
       }, 1500);
     });
+
+    /* ---------------------------------------------------------------- Rising Lines — canvas behind terminals */
+    (function () {
+      const canvas = document.getElementById("risingLines");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const SEED = 0xc0ffee;
+      const makeRng = (seed) => {
+        let s = seed >>> 0;
+        return () => {
+          s = (s + 0x6d2b79f5) >>> 0;
+          let t = s;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      };
+
+      const parseColor = (input) => {
+        if (!input) return [255, 255, 255];
+        const s = input.trim();
+        if (s.startsWith("#")) {
+          let hex = s.slice(1);
+          if (hex.length === 3) hex = hex.split("").map((c) => c + c).join("");
+          const num = parseInt(hex, 16);
+          return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+        }
+        const m = s.match(/rgba?\(([^)]+)\)/i);
+        if (m) {
+          const parts = m[1].split(",").map((p) => parseFloat(p.trim()));
+          return [parts[0] || 0, parts[1] || 0, parts[2] || 0];
+        }
+        return [255, 255, 255];
+      };
+
+      const C_PARTICLE = parseColor(getComputedStyle(document.documentElement).getPropertyValue("--bright-green").trim() || "#22ff88");
+      const C_HORIZON = parseColor(getComputedStyle(document.documentElement).getPropertyValue("--green").trim() || "#4ade80");
+
+      const state = {
+        w: 0, h: 0, dpr: 1,
+        pX: null, pY: null, pVY: null, pHeight: null,
+        bX: null, bY: null, bVY: null, bR: null,
+        pLife: null, pLifeMax: null,
+        bLife: null, bLifeMax: null,
+        particleCount: 0, blobCount: 0,
+        raf: null, lastT: 0,
+        visible: true,
+      };
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.floor(canvas.clientWidth || window.innerWidth));
+        const h = Math.max(1, Math.floor(canvas.clientHeight || window.innerHeight));
+        state.w = w; state.h = h; state.dpr = dpr;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+      };
+
+      const sampleCenterX = (w, rng) => (rng() + rng() + rng()) / 3 * w;
+      const sampleSparkHeight = (rng, worldScale) => {
+        let tall;
+        if (rng() < 0.12) tall = 70 + rng() * 30;
+        else tall = 20 + Math.pow(rng(), 0.7) * 35;
+        return Math.max(1, Math.floor(tall * worldScale));
+      };
+
+      const initParticles = () => {
+        const { w, h } = state;
+        const area = w * h;
+        const refArea = 800 * 400;
+        const target = Math.max(0, Math.floor((500 * area) / refArea));
+        state.particleCount = Math.min(target, 4000);
+        const n = state.particleCount;
+        state.pX = new Float32Array(n);
+        state.pY = new Float32Array(n);
+        state.pVY = new Float32Array(n);
+        state.pHeight = new Float32Array(n);
+        state.pLife = new Float32Array(n);
+        state.pLifeMax = new Float32Array(n);
+
+        const rng = makeRng(SEED);
+        const horizonY = h - 1;
+        const worldScale = Math.max(0.1, 3.5) / 3.5;
+        for (let i = 0; i < n; i++) {
+          state.pX[i] = sampleCenterX(w, rng);
+          state.pY[i] = horizonY - rng() * horizonY * 0.95;
+          state.pVY[i] = 10 + rng() * 40;
+          state.pHeight[i] = sampleSparkHeight(rng, worldScale);
+          state.pLifeMax[i] = 2 + rng() * 4;
+          state.pLife[i] = rng() * state.pLifeMax[i];
+        }
+
+        const blobTarget = Math.max(0, Math.floor(target * 0.3));
+        state.blobCount = Math.min(blobTarget, 1200);
+        const m = state.blobCount;
+        state.bX = new Float32Array(m);
+        state.bY = new Float32Array(m);
+        state.bVY = new Float32Array(m);
+        state.bR = new Float32Array(m);
+        state.bLife = new Float32Array(m);
+        state.bLifeMax = new Float32Array(m);
+
+        const rng2 = makeRng(SEED + 1);
+        for (let i = 0; i < m; i++) {
+          state.bX[i] = sampleCenterX(w, rng2);
+          state.bY[i] = horizonY - rng2() * horizonY * 0.95;
+          state.bVY[i] = 8 + rng2() * 28;
+          state.bR[i] = (1.5 + Math.pow(rng2(), 1.8) * 3.5) * worldScale;
+          state.bLifeMax[i] = 3 + rng2() * 5;
+          state.bLife[i] = rng2() * state.bLifeMax[i];
+        }
+      };
+
+      const drawFrame = (dt) => {
+        const { w, h } = state;
+        const horizonY = h - 1;
+        const denom = Math.max(1, horizonY);
+        const worldScale = 1;
+        const riseSpeedMul = 0.25 * 10;
+        const opacity = 1;
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "rgb(0,0,0)";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.globalCompositeOperation = "lighter";
+
+        // Horizon blob
+        const rx = w * 0.5;
+        const ry = 40 * worldScale;
+        ctx.save();
+        ctx.translate(w / 2, horizonY);
+        ctx.scale(rx / ry, 1);
+        const hGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+        hGrad.addColorStop(0, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0.85)`);
+        hGrad.addColorStop(0.35, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0.55)`);
+        hGrad.addColorStop(0.7, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0.2)`);
+        hGrad.addColorStop(1, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0)`);
+        ctx.fillStyle = hGrad;
+        ctx.fillRect(-ry - 2, -ry - 2, (ry + 2) * 2, (ry + 2) * 2);
+        ctx.restore();
+
+        // Blobs
+        for (let i = 0; i < state.blobCount; i++) {
+          const effVy = state.bVY[i] * (1.0 + riseSpeedMul);
+          state.bY[i] -= effVy * dt;
+          if (state.bY[i] < -state.bR[i] * 2) {
+            const rng2 = makeRng(SEED + 1 + i);
+            state.bX[i] = sampleCenterX(w, rng2);
+            state.bY[i] = horizonY - rng2() * 10;
+            state.bVY[i] = 8 + rng2() * 28;
+            state.bR[i] = (1.5 + Math.pow(rng2(), 1.8) * 3.5) * worldScale;
+          }
+          const t = Math.max(0, Math.min(1, (horizonY - state.bY[i]) / denom));
+          const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+          const a = fade * opacity;
+          if (a < 0.01) continue;
+          const cx = state.bX[i], cy = state.bY[i], r = state.bR[i];
+          const bGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          const ac = Math.min(1, a);
+          bGrad.addColorStop(0, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac})`);
+          bGrad.addColorStop(0.4, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac * 0.45})`);
+          bGrad.addColorStop(1, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},0)`);
+          ctx.fillStyle = bGrad;
+          ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+          if (r > 2.5) {
+            ctx.fillStyle = `rgba(255,255,255,${ac})`;
+            ctx.fillRect(Math.floor(cx), Math.floor(cy), 1, 1);
+          }
+        }
+
+        // Sparks
+        const rngS = makeRng(SEED + 2);
+        for (let i = 0; i < state.particleCount; i++) {
+          const effVy = state.pVY[i] * (1.0 + riseSpeedMul);
+          state.pY[i] -= effVy * dt;
+          if (state.pY[i] < -state.pHeight[i]) {
+            state.pX[i] = sampleCenterX(w, rngS);
+            state.pY[i] = horizonY - rngS() * 10;
+            state.pVY[i] = 10 + rngS() * 40;
+            state.pHeight[i] = sampleSparkHeight(rngS, worldScale);
+          }
+          const t = Math.max(0, Math.min(1, (horizonY - state.pY[i]) / denom));
+          const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+          const a = fade * opacity;
+          if (a < 0.01) continue;
+          const px = Math.floor(state.pX[i]), py = Math.floor(state.pY[i]);
+          const lineHeight = state.pHeight[i];
+          const ac = Math.min(1, a);
+          const sGrad = ctx.createLinearGradient(0, py, 0, py + lineHeight);
+          sGrad.addColorStop(0, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},0)`);
+          sGrad.addColorStop(0.7, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac})`);
+          sGrad.addColorStop(1, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac})`);
+          ctx.fillStyle = sGrad;
+          ctx.fillRect(px, py, 1, lineHeight);
+        }
+      };
+
+      const loop = (t) => {
+        if (!state.visible) { state.raf = requestAnimationFrame(loop); return; }
+        const dt = state.lastT ? Math.min(0.05, (t - state.lastT) / 1000) : 1 / 60;
+        state.lastT = t;
+        drawFrame(dt);
+        state.raf = requestAnimationFrame(loop);
+      };
+
+      const onResize = () => { resize(); };
+      window.addEventListener("resize", onResize, { passive: true });
+      window.addEventListener("orientationchange", onResize, { passive: true });
+
+      const visCb = () => { state.visible = !document.hidden; if (state.visible && !state.lastT) { state.lastT = performance.now(); state.raf = requestAnimationFrame(loop); } };
+      document.addEventListener("visibilitychange", visCb);
+
+      resize();
+      state.lastT = performance.now();
+      state.raf = requestAnimationFrame(loop);
+    })();
   </script>
 </body>
 </html>
