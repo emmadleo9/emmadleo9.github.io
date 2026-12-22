@@ -369,6 +369,7 @@
     .skill { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); font-size: 12px; }
     .link-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
     .link-card { display: flex; min-height: 110px; flex-direction: column; justify-content: space-between; padding: 16px; overflow: hidden; box-sizing: border-box; }
+    .buttons > div:hover span { opacity: 1; visibility: visible; }
     .link-card:hover { border-color: var(--bright-green); }
     .link-category { color: var(--muted); }
     .link-card strong { color: var(--bright-green); font-size: 13px; font-weight: 500; }
@@ -1246,11 +1247,11 @@
             <div class="buttons" style="display:flex;margin-top:12px;flex-direction:column;align-items:stretch;gap:10px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <a class="button" href="https://books.apple.com/us/book/the-huntsman/id6793860015" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Apple Books <span class="external-arrow" aria-hidden="true"></span></a>
-                <span style="display:block;width:100%;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://books.apple.com/us/book/the-huntsman/id6793860015</span>
+                <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://books.apple.com/us/book/the-huntsman/id6793860015</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <a class="button" href="https://www.amazon.com/dp/B0G6TVZNLN" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazon <span class="external-arrow" aria-hidden="true"></span></a>
-                <span style="display:block;width:100%;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://www.amazon.com/dp/B0G6TVZNLN</span>
+                <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://www.amazon.com/dp/B0G6TVZNLN</span>
               </div>
             </div>
           </article>
