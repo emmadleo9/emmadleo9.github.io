@@ -382,14 +382,32 @@
       padding: 20px;
       border: 1px solid var(--border);
       background: var(--surface);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    .foundation-card strong { color: var(--bright-green); font-size: 16px; font-weight: 500; }
-    .foundation-card span { color: var(--muted); font-size: 12px; }
+    .foundation-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .foundation-thanks {
-      margin: 24px 0 0;
+      margin: 48px 0;
       color: var(--green);
       font-size: clamp(16px, 2.5vw, 22px);
       text-align: center;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .foundation-thanks.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: foundation-glow 1s ease 0.3s;
+    }
+    @keyframes foundation-glow {
+      0% { text-shadow: none; }
+      50% { text-shadow: 0 0 20px var(--bright-green), 0 0 40px var(--green); }
+      100% { text-shadow: none; }
     }
 
     footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
@@ -1158,24 +1176,24 @@
           <h2>The people behind the backbone.</h2>
         </div>
         <div class="foundation-grid">
-          <article class="foundation-card reveal">
+          <article class="foundation-card">
             <strong>Safdar Anwar</strong>
             <span>Supportive Father</span>
           </article>
-          <article class="foundation-card reveal">
+          <article class="foundation-card">
             <strong>Saira Safdar</strong>
             <span>Supportive Sister</span>
           </article>
-          <article class="foundation-card reveal">
+          <article class="foundation-card">
             <strong>Faseeh Babar</strong>
             <span>Supportive Friend and Resource Helper</span>
           </article>
-          <article class="foundation-card reveal">
+          <article class="foundation-card">
             <strong>Yaameen Babar</strong>
             <span>Supportive Friend</span>
           </article>
         </div>
-        <p class="foundation-thanks reveal">You all are my backbone hats off to you all.</p>
+        <p class="foundation-thanks">You all are my backbone hats off to you all.</p>
       </div>
     </section>
 
@@ -1639,8 +1657,32 @@
         .catch(() => {
           if (timeoutId) window.clearTimeout(timeoutId);
           githubGrid.innerHTML = '<p class="github-fallback">Could not load live activity right now — see Kryvnox-VPN on <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
-        });
-    }
+    });
+  }
+
+  /* Foundation section scroll-triggered reveal */
+  (function () {
+    const cards = document.querySelectorAll(".foundation-card");
+    const quote = document.querySelector(".foundation-thanks");
+    if (!cards.length && !quote) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.classList.contains("foundation-card")) {
+          const index = Array.from(cards).indexOf(el);
+          setTimeout(() => el.classList.add("is-visible"), index * 100);
+        } else {
+          el.classList.add("is-visible");
+        }
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    cards.forEach((card) => observer.observe(card));
+    if (quote) observer.observe(quote);
+  })();
 
     const TRACKS = [
       { title: "John Wick Mode", artist: "Le Castle Vania", src: "music/john-wick.mp3", cover: "images/john-wick.webp" },
