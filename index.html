@@ -136,7 +136,7 @@
       display: flex;
       min-height: 100svh;
       align-items: center;
-      padding: 92px 0 48px;
+      padding: 80px 0 0;
     }
     .terminal-window { width: 100%; border: 1px solid var(--border); background: var(--background); }
     .terminal-titlebar {
@@ -366,7 +366,7 @@
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
     .subsection-heading { margin: 36px 0 16px; color: var(--green); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
     .skill { padding: 9px 12px; border: 1px solid var(--border); color: var(--text); font-size: 12px; }
-    .link-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .link-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .link-card { display: flex; min-height: 110px; flex-direction: column; justify-content: space-between; padding: 16px; overflow: hidden; box-sizing: border-box; }
     .buttons > div:hover span { opacity: 1; visibility: visible; }
     .link-card:hover { border-color: var(--bright-green); }
@@ -645,7 +645,7 @@
     .playlist .pl-meta span { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     @media (max-width: 600px) {
       body { padding-bottom: 400px; }
-      #offlinePlayer { right: 10px; bottom: 10px; }
+      #offlinePlayer { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); }
       .playlist { max-height: 150px; }
       .volume-label input { width: 56px; }
     }
@@ -902,8 +902,7 @@
             <a href="#story">01 · Story</a>
             <a href="#about">02 · About</a>
             <a href="#projects">03 · Selected work</a>
-            <a href="#now">04 · Currently building</a>
-            <a href="#capabilities">05 · Capabilities</a>
+            <a href="#capabilities">04 · Capabilities</a>
             <a href="#foundation">07 · Foundation</a>
             <a href="#collaborations">08 · Collaborations</a>
             <a href="#links">09 · Links</a>
@@ -1006,7 +1005,7 @@
           <article class="story-card reveal">
             <span class="step">04 · Next</span>
             <h3>Research &amp; systems</h3>
-            <p>Advancing Kryvnara OS and developing a foundation for original privacy research to publish in the future.</p>
+            <p>Advancing Krynara OS and developing a foundation for original privacy research to publish in the future.</p>
           </article>
         </div>
       </div>
@@ -1024,7 +1023,6 @@
         <div class="about-copy reveal">
           <p class="eyebrow">— About Me</p>
           <h2>Founder by work. Builder by nature.</h2>
-          <p>I am Emmad Safdar, founder and owner of KRYV-NEXUS Technologies.</p>
           <p>I work as an indie developer and founder of KRYV-NEXUS Technologies. That means I move from an idea to the interface, the implementation, and the final test, backed by a growing team.</p>
           <p>My goal is direct: make technology fast, private, understandable, and useful. The work is made for the world. I am also learning ethical hacking and red team fundamentals through TryHackMe and hands-on labs, to understand attacks so I can build better privacy tools.</p>
         </div>
@@ -1059,7 +1057,7 @@
               <span class="stack-tag">Android</span>
             </div>
             <a class="project-link" href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">View on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
-            <a class="project-link" href="https://github.com/emmadleo9/Kryvnox_VPN/releases/latest" target="_blank" rel="noopener noreferrer">Latest release: v1.5.1 · Windows <span class="external-arrow" aria-hidden="true"></span></a>
+            <a class="project-link" href="https://github.com/emmadleo9/Kryvnox_VPN/releases/latest" target="_blank" rel="noopener noreferrer">Latest release: v1.5.1 · Android &amp; Windows <span class="external-arrow" aria-hidden="true"></span></a>
             <form class="waitlist-form" id="waitlistForm">
               <label for="waitlistEmail">Get Kryvnox-VPN launch updates</label>
               <div class="waitlist-row">
@@ -1075,7 +1073,7 @@
               <span class="project-type">Operating System</span>
               <span class="status">Concept</span>
             </div>
-            <h3>Kryvnara OS</h3>
+            <h3>Krynara OS</h3>
             <p>An experimental privacy-focused operating system concept exploring a more intentional, controlled computing environment.</p>
             <div class="stack-tags">
               <span class="stack-tag">TypeScript</span>
@@ -1105,29 +1103,6 @@
       </div>
     </section>
 
-    <section class="section" id="now">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <p class="eyebrow">— Currently Building</p>
-          <h2>What I am working on now.</h2>
-        </div>
-        <div class="now-panel reveal">
-          <div class="now-item">
-            <div><strong>Kryvnox-VPN</strong> <span>— Flutter / WireGuard Android client · latest release v1.5.1 (Windows)</span></div>
-            <span class="status">In Development</span>
-          </div>
-          <div class="now-item">
-            <div><strong>Kryvnara OS</strong> <span>— privacy-focused operating system concept</span></div>
-            <span class="status">Concept</span>
-          </div>
-          <div class="now-item">
-            <div><strong>Privacy Network Research</strong> <span>— DNS leaks, fingerprinting &amp; volunteer mesh networks</span></div>
-            <span class="status">Research</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="capabilities">
       <div class="wrap">
         <div class="section-heading reveal">
@@ -1152,7 +1127,6 @@
           <span class="skill">Ethical Hacking</span>
           <span class="skill">Red Team Fundamentals</span>
           <span class="skill">TryHackMe</span>
-          <span class="skill">Kali Linux Labs</span>
         </div>
         <h3 class="subsection-heading">Familiar with these Coding Languages</h3>
         <div class="skills reveal">
@@ -1205,19 +1179,21 @@
         </div>
         <h3 class="subsection-heading reveal">Collab with Faseeh M. Babar</h3>
         <div class="link-grid reveal">
-          <article class="link-card reveal">
-            <img src="images/collab-faseeh.jpeg" width="200" height="300" alt="The Huntsman novel cover" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:cover;margin-bottom:12px;border:1px solid var(--border);">
-            <span class="link-category">Novel</span>
-            <strong>The Huntsman <span class="external-arrow" aria-hidden="true"></span></strong>
-            <p style="margin:10px 0 10px;color:var(--muted);font-size:12px;">Collaborated with Faseeh M. Babar on his novel.</p>
-            <div class="buttons" style="display:flex;margin-top:12px;flex-direction:column;align-items:stretch;gap:10px;">
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <a class="button" href="https://books.apple.com/us/book/the-huntsman/id6793860015" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Apple Books <span class="external-arrow" aria-hidden="true"></span></a>
-                <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://books.apple.com/us/book/the-huntsman/id6793860015</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <a class="button" href="https://www.amazon.com/dp/B0G6TVZNLN" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazon <span class="external-arrow" aria-hidden="true"></span></a>
-                <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://www.amazon.com/dp/B0G6TVZNLN</span>
+          <article class="link-card reveal" style="grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start;">
+            <img src="images/collab-faseeh.jpeg" width="200" height="300" alt="The Huntsman novel cover" loading="lazy" decoding="async" style="display:block;width:180px;height:auto;object-fit:cover;border:1px solid var(--border);">
+            <div>
+              <span class="link-category">Novel</span>
+              <strong>The Huntsman <span class="external-arrow" aria-hidden="true"></span></strong>
+              <p style="margin:10px 0 10px;color:var(--muted);font-size:12px;">Collaborated with Faseeh M. Babar on his novel. My role: Beta reader — helped fill plot holes, actively involved in promotion. After an invite from Handle Studios (Faseeh's company), now working on The Huntsman game development.</p>
+              <div class="buttons" style="display:flex;margin-top:12px;flex-wrap:wrap;gap:10px;">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <a class="button" href="https://books.apple.com/us/book/the-huntsman/id6793860015" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Apple Books <span class="external-arrow" aria-hidden="true"></span></a>
+                  <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://books.apple.com/us/book/the-huntsman/id6793860015</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <a class="button" href="https://www.amazon.com/dp/B0G6TVZNLN" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazon <span class="external-arrow" aria-hidden="true"></span></a>
+                  <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://www.amazon.com/dp/B0G6TVZNLN</span>
+                </div>
               </div>
             </div>
           </article>
@@ -1252,6 +1228,10 @@
             <span class="link-category">Direct</span>
             <strong>Email <span class="external-arrow" aria-hidden="true"></span></strong>
           </a>
+          <a class="link-card" href="https://discord.com" target="_blank" rel="noopener noreferrer">
+            <span class="link-category">Chat</span>
+            <strong>Discord <span class="external-arrow" aria-hidden="true"></span></strong>
+          </a>
         </div>
         <div class="links-copy">
           <button class="button" type="button" data-copy-email>Copy Email Address</button>
@@ -1282,7 +1262,7 @@
   <div id="offlinePlayer" role="region" aria-label="Offline music player">
     <div class="player-head">
       <span>Spotify: OFFLINE - Offline Mode</span>
-      <button id="playerToggle" type="button" aria-expanded="true" aria-controls="playerBody" aria-label="Collapse player">⌄</button>
+      <button id="playerToggle" type="button" aria-expanded="false" aria-controls="playerBody" aria-label="Expand player">⌃</button>
     </div>
     <div class="player-body" id="playerBody">
       <div class="now-playing">
@@ -1310,7 +1290,7 @@
   </div>
   <audio id="audioPlayer" preload="none"></audio>
 
-  <button id="backToTop" type="button" aria-label="Back to top">↑</button>
+   <button id="backToTop" type="button" aria-label="Back to top">↑ Top</button>
 
   <script>
     const VISITOR_API = "https://kryv-visitor.emmadsafdar79.workers.dev/boot";
@@ -1514,11 +1494,11 @@
           appendHTMLLine('<a href="#about">→ Read the About section</a>');
           break;
         case "projects":
-          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Privacy Network Research");
+          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Krynara OS — privacy-focused OS concept\n03 · Privacy Network Research");
           appendHTMLLine('<a href="#projects">→ See selected work</a>');
           break;
         case "now":
-          appendLine("Building Kryvnox-VPN · Exploring Kryvnara OS · Researching privacy beyond a VPN.");
+          appendLine("Building Kryvnox-VPN · Exploring Krynara OS · Researching privacy beyond a VPN.");
           appendHTMLLine('<a href="#now">→ Currently building</a>');
           break;
         case "contact":
@@ -1542,6 +1522,12 @@
         case "sudo":
         case "sudo make me a sandwich":
           appendLine("[sudo] permission denied: nice try.");
+          break;
+        case "pangolin":
+          appendLine("Pangolin detected. No, you can't have root. Try 'help' instead.");
+          break;
+        case "alanwalker":
+          appendLine("Alan Walker? More like Alan Walker-away. 🎵 Faded... into the terminal.");
           break;
         default:
           if (command.startsWith("sudo")) {
@@ -1596,11 +1582,12 @@
         .then((repos) => {
           if (!Array.isArray(repos) || repos.length === 0) throw new Error("No repositories returned");
            const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "emmadleo9.github.io"];
-           const kryvnexusBlocklist = ["kryvnext", "kryvcord"];
-           const kryvnexusRepos = repos.filter((repo) => {
-             if (repo.fork) return false;
-             const repoName = String(repo.name || "").toLowerCase();
-             if (kryvnexusBlocklist.some((b) => repoName.includes(b))) return false;
+            const kryvnexusBlocklist = ["kryvnext", "kryvcord"];
+            const kryvnexusRepos = repos.filter((repo) => {
+              if (repo.fork) return false;
+              const repoName = String(repo.name || "").toLowerCase();
+              if (repoName === "emmadleo9") return false;
+              if (kryvnexusBlocklist.some((b) => repoName.includes(b))) return false;
              const haystack = `${repoName} ${repo.description || ""}`.toLowerCase();
              return kryvnexusAllowlist.includes(repoName) || haystack.includes("kryv") || haystack.includes("nexus");
            });
@@ -1624,7 +1611,11 @@
             const title = document.createElement("h3");
             title.textContent = String(repo.name || "Repository").replaceAll("_", "-");
             const description = document.createElement("p");
-            description.textContent = repo.description || "No description yet.";
+            const repoDescriptions = {
+              "kryvnex-browser": "Privacy-focused browser built for KRYV-NEXUS.",
+              "kryv-next-browser": "Next-generation browser for the KRYV-NEXUS ecosystem."
+            };
+            description.textContent = repo.description || repoDescriptions[String(repo.name || "").toLowerCase()] || "No description yet.";
             const link = document.createElement("a");
             link.className = "project-link";
             link.href = repo.html_url;
@@ -1853,16 +1844,16 @@
         ctx.globalCompositeOperation = "lighter";
         for (let x = 0; x < w; x += 6) {
           const u = x / w;
-          const wave = Math.sin(u * 7 + t * 0.5 + sway * 3) + 0.5 * Math.sin(u * 19 - t * 0.8);
-          let lift = 0;
-          for (const r of ripples) {
-            const age = t - r.t;
-            const d = Math.abs(x - r.x) - age * 420;
-            lift += Math.exp(-d * d / 3000) * (1 - age / 2);
-          }
-          const bottom = h * (0.68 + wave * 0.09) - lift * 60;
-          const top = bottom - h * (0.38 + 0.14 * Math.sin(u * 31 + t));
-          const a = 0.2 + 0.1 * Math.sin(u * 53 + t * 1.3) + lift * 0.4;
+           const wave = Math.sin(u * 7 + t * 0.15 + sway * 3) + 0.5 * Math.sin(u * 19 - t * 0.2);
+           let lift = 0;
+           for (const r of ripples) {
+             const age = t - r.t;
+             const d = Math.abs(x - r.x) - age * 420;
+             lift += Math.exp(-d * d / 3000) * (1 - age / 2);
+           }
+           const bottom = h * (0.68 + wave * 0.09) - lift * 60;
+           const top = bottom - h * (0.38 + 0.14 * Math.sin(u * 31 + t * 0.5));
+           const a = 0.2 + 0.1 * Math.sin(u * 53 + t * 0.4) + lift * 0.4;
           const g = ctx.createLinearGradient(0, top, 0, bottom);
           g.addColorStop(0, "rgba(20,120,110,0)");
           g.addColorStop(0.75, `rgba(34,255,136,${a})`);

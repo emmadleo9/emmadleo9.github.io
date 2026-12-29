@@ -204,11 +204,11 @@ const runCommand = (rawCommand) => {
       appendHTMLLine('<a href="#about">→ Read the About section</a>');
       break;
     case "projects":
-      appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Kryvcord — custom Discord client mod (Vencord)\n04 · Privacy Network Research");
+      appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Krynara OS — privacy-focused OS concept\n03 · Kryvcord — custom Discord client mod (Vencord)\n04 · Privacy Network Research");
       appendHTMLLine('<a href="#projects">→ See selected work</a>');
       break;
     case "now":
-      appendLine("Building Kryvnox-VPN · Exploring Kryvnara OS · Researching privacy beyond a VPN.");
+      appendLine("Building Kryvnox-VPN · Exploring Krynara OS · Researching privacy beyond a VPN.");
       appendHTMLLine('<a href="#now">→ Currently building</a>');
       break;
     case "research":
