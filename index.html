@@ -1597,7 +1597,7 @@
         .then((repos) => {
           if (!Array.isArray(repos) || repos.length === 0) throw new Error("No repositories returned");
            const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "emmadleo9.github.io"];
-            const kryvnexusBlocklist = ["kryvnext", "kryvcord"];
+            const kryvnexusBlocklist = ["kryvnext", "kryvcord", "kryv-next-browser"];
             const kryvnexusRepos = repos.filter((repo) => {
               if (repo.fork) return false;
               const repoName = String(repo.name || "").toLowerCase();
