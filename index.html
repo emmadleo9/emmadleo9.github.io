@@ -1182,7 +1182,7 @@
             <span>Supportive Friend</span>
           </article>
         </div>
-        <p class="foundation-thanks">You all are my backbone hats off to you all.</p>
+        <p class="foundation-thanks" data-full="You all are my backbone. Hats off to you all."></p>
       </div>
     </section>
 
@@ -1202,11 +1202,11 @@
               <p style="margin:10px 0 10px;color:var(--muted);font-size:12px;">Collaborated with Faseeh M. Babar on his novel. My role: Beta reader — helped fill plot holes, actively involved in promotion. After an invite from Handle Studios (Faseeh's company), now working on The Huntsman game development.</p>
               <div class="buttons" style="display:flex;margin-top:12px;flex-wrap:wrap;gap:10px;">
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <a class="button" href="https://books.apple.com/us/book/the-huntsman/id6793860015" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Apple Books <span class="external-arrow" aria-hidden="true"></span></a>
+                  <a class="button" href="https://books.apple.com/us/book/the-huntsman/id6793860015" target="_blank" rel="noopener noreferrer">Apple Books <span class="external-arrow" aria-hidden="true"></span></a>
                   <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://books.apple.com/us/book/the-huntsman/id6793860015</span>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <a class="button" href="https://www.amazon.com/dp/B0G6TVZNLN" target="_blank" rel="noopener noreferrer" style="width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazon <span class="external-arrow" aria-hidden="true"></span></a>
+                  <a class="button" href="https://www.amazon.com/dp/B0G6TVZNLN" target="_blank" rel="noopener noreferrer">Amazon <span class="external-arrow" aria-hidden="true"></span></a>
                   <span style="display:block;width:100%;opacity:0;visibility:hidden;transition:opacity 0.2s ease;color:var(--muted);font-size:11px;word-break:break-all;overflow-wrap:anywhere;">https://www.amazon.com/dp/B0G6TVZNLN</span>
                 </div>
               </div>
@@ -1896,5 +1896,26 @@
       frame = requestAnimationFrame(loop);
     })();
   </script>
+<script>
+(function(){
+  const q=document.querySelector(".foundation-thanks");
+  if(!q) return;
+  const full=q.dataset.full||"You all are my backbone. Hats off to you all.";
+  let typed=false;
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting||typed) return;
+      typed=true;
+      if(e.intersectionRatio<0.5){ q.textContent=full; return; }
+      let i=0;
+      const cur=document.createElement("span");
+      cur.className="tw-cursor";
+      q.appendChild(cur);
+      const t=setInterval(()=>{ if(i<full.length){ q.insertBefore(document.createTextNode(full[i]),cur); i++; } else { clearInterval(t); cur.remove(); } },40);
+    });
+  },{threshold:[0,0.5]});
+  obs.observe(q);
+})();
+</script>
 </body>
 </html>
