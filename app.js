@@ -199,7 +199,7 @@ const runCommand = (rawCommand) => {
       appendLine("Emmad Safdar — Founder & Owner of KRYV-NEXUS Technologies.");
       break;
     case "about":
-      appendLine("Indie developer and one-man company in Islamabad / Rawalpindi, Pakistan. I design, code, test, and launch fast, private tools — made in Pakistan, for Pakistan.");
+      appendLine("Indie developer and founder of KRYV-NEXUS Technologies. I design, code, test, and launch fast, private tools — made for the world.");
       appendLine("Learning: Ethical Hacking & Red Team (TryHackMe)");
       appendHTMLLine('<a href="#about">→ Read the About section</a>');
       break;
