@@ -36,7 +36,7 @@
       "https://orcid.org/0009-0006-3514-0136",
       "https://www.instagram.com/cinder.walker"
     ],
-    "knowsAbout": ["WireGuard VPN", "Kryvnox-VPN", "Kryvcord", "Privacy Research", "HTML", "Rust", "C", "C++", "C#", "Kotlin", "Dart", "JavaScript", "Python"]
+      "knowsAbout": ["WireGuard VPN", "Kryvnox-VPN", "Privacy Research", "HTML", "Rust", "C", "C++", "C#", "Kotlin", "Dart", "JavaScript", "Python"]
   }
   </script>
   <style>
@@ -59,7 +59,6 @@
       margin: 0;
       padding-bottom: 460px;
       overflow-x: hidden;
-      background: #000000;
       color: var(--text);
       font-size: 15px;
       line-height: 1.7;
@@ -693,16 +692,6 @@
         0 1px 0 #000000;
     }
     #backToTop:focus-visible { outline: 2px solid var(--bright-green); outline-offset: 3px; }
-    #risingLines {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      background: #000000;
-      display: block;
-    }
     button.button { font: inherit; background: transparent; cursor: pointer; }
     .availability {
       display: inline-flex;
@@ -860,10 +849,15 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
       #bootOverlay { transition: none; }
     }
+    .aurora-hero { position: relative; display: grid; place-items: center; min-height: 100svh; padding: 96px 20px 64px; overflow: hidden; text-align: center; background: #000; border-bottom: 1px solid var(--border); }
+    .aurora-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .aurora-copy { position: relative; max-width: 900px; text-shadow: 0 2px 24px #000, 0 0 8px #000; }
+    .aurora-title { margin: 0 0 18px; color: #f2fff6; font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 8vw, 88px); font-weight: 400; line-height: 1.1; }
+    .aurora-title em { color: var(--bright-green); }
+    .aurora-copy p { margin: 0 0 28px; color: var(--text); }
   </style>
 </head>
-<body class="boot-locked" style="background:#000000">
-  <canvas id="risingLines"></canvas>
+<body class="boot-locked">
   <div id="bootOverlay" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
     <div class="boot-box">
       <img class="boot-loop-img" src="images/boot-loop.gif" width="220" height="220" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -891,8 +885,7 @@
             <a href="#about">02 · About</a>
             <a href="#projects">03 · Selected work</a>
             <a href="#now">04 · Currently building</a>
-            <a href="#research">05 · Research direction</a>
-            <a href="#capabilities">06 · Capabilities</a>
+            <a href="#capabilities">05 · Capabilities</a>
             <a href="#foundation">07 · Foundation</a>
             <a href="#collaborations">08 · Collaborations</a>
             <a href="#links">09 · Links</a>
@@ -904,6 +897,15 @@
   </nav>
 
   <main id="top">
+    <section class="aurora-hero" aria-labelledby="auroraTitle">
+      <canvas id="aurora" aria-hidden="true"></canvas>
+      <div class="aurora-copy">
+        <p class="eyebrow">KRYV-NEXUS Technologies</p>
+        <h2 class="aurora-title" id="auroraTitle">Fast, private tools.<br><em>Built in Pakistan.</em></h2>
+        <p>Designed, coded and tested by Emmad Safdar.</p>
+        <a class="button primary" href="#projects">View Projects</a>
+      </div>
+    </section>
     <header class="hero">
       <div class="wrap">
         <div class="terminal-window">
@@ -951,7 +953,6 @@
                 <button class="command-chip" type="button" data-command="about">about</button>
                 <button class="command-chip" type="button" data-command="projects">projects</button>
                 <button class="command-chip" type="button" data-command="now">now</button>
-                <button class="command-chip" type="button" data-command="research">research</button>
                 <button class="command-chip" type="button" data-command="contact">contact</button>
                 <button class="command-chip" type="button" data-command="email">email</button>
                 <button class="command-chip" type="button" data-command="clear">clear</button>
@@ -971,7 +972,7 @@
         <div class="story-grid">
           <article class="story-card reveal">
             <span class="step">01 · Start</span>
-            <h3>One-man company</h3>
+            <h3>Building together</h3>
             <p>I began KRYV-NEXUS by taking responsibility for the complete process: design, code, testing, and launch.</p>
           </article>
           <article class="story-card reveal">
@@ -1006,7 +1007,7 @@
           <p class="eyebrow">— About Me</p>
           <h2>Founder by work. Builder by nature.</h2>
           <p>I am Emmad Safdar, founder and owner of KRYV-NEXUS Technologies.</p>
-          <p>I work as an indie developer and one-man company. That means I move from an idea to the interface, the implementation, and the final test without hiding behind a big team.</p>
+          <p>I work as an indie developer and founder of KRYV-NEXUS Technologies. That means I move from an idea to the interface, the implementation, and the final test, backed by a growing team.</p>
           <p>My goal is direct: make technology fast, private, understandable, and useful. The work is made in Pakistan, for Pakistan, while aiming beyond our borders. I am also learning ethical hacking and red team fundamentals through TryHackMe and hands-on labs, to understand attacks so I can build better privacy tools.</p>
         </div>
       </div>
@@ -1068,22 +1069,6 @@
           </article>
           <article class="project-card reveal">
             <div class="project-meta">
-              <span class="project-type">Discord Client Mod</span>
-              <span class="status">In Development</span>
-            </div>
-            <h3>Kryvcord</h3>
-            <p>Custom Discord client mod built on Vencord, tailored for Discord Phoenix — custom plugins, theme tweaks, privacy hardening, and quality-of-life patches for a smoother, more personal Discord experience.</p>
-            <div class="stack-tags">
-              <span class="stack-tag">Rust</span>
-              <span class="stack-tag">Vencord</span>
-              <span class="stack-tag">Discord Phoenix</span>
-              <span class="stack-tag">Privacy Hardening</span>
-            </div>
-            <a class="project-link" href="https://github.com/emmadleo9/Kryvcord" target="_blank" rel="noopener noreferrer">View on GitHub <span class="external-arrow" aria-hidden="true"></span></a>
-            <span class="project-number">PROJECT 03</span>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-meta">
               <span class="project-type">Privacy Research</span>
               <span class="status">Research</span>
             </div>
@@ -1118,46 +1103,9 @@
             <span class="status">Concept</span>
           </div>
           <div class="now-item">
-            <div><strong>Kryvcord</strong> <span>— custom Discord client mod (Vencord) with privacy hardening</span></div>
-            <span class="status">In Development</span>
-          </div>
-          <div class="now-item">
             <div><strong>Privacy Network Research</strong> <span>— DNS leaks, fingerprinting &amp; volunteer mesh networks</span></div>
             <span class="status">Research</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="research">
-      <div class="wrap research-grid">
-        <div class="research-lead reveal">
-          <p class="eyebrow">— Research Direction</p>
-          <h2>Privacy is more than an IP address.</h2>
-          <p>Changing an IP address may improve location privacy, but it does not automatically stop every form of exposure. DNS requests, device fingerprints, time zone settings, mobile identifiers, and network behavior can still reveal useful context. I am researching whether volunteer mesh and residential networks could distribute traffic responsibly, while keeping clear limits around identity, consent, legal accountability, and network safety.</p>
-          <a class="button" href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">Read my ORCID profile <span class="external-arrow" aria-hidden="true"></span></a>
-        </div>
-        <div class="research-points">
-          <article class="research-point reveal">
-            <span class="step">01</span>
-            <h3>Beyond VPNs</h3>
-            <p>Examining DNS leaks and fingerprinting that may remain after a tunnel is established.</p>
-          </article>
-          <article class="research-point reveal">
-            <span class="step">02</span>
-            <h3>Volunteer networks</h3>
-            <p>Studying shared-bandwidth models similar to community relay networks.</p>
-          </article>
-          <article class="research-point reveal">
-            <span class="step">03</span>
-            <h3>MAC vs. IMEI</h3>
-            <p>MAC addresses are local link identifiers and do not leave the local router; IMEI sharing presents serious tracking and legal risk.</p>
-          </article>
-          <article class="research-point reveal">
-            <span class="step">04</span>
-            <h3>Responsible systems</h3>
-            <p>Privacy work should improve protection without pretending that unsafe identifier sharing is a solution.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -1537,27 +1485,23 @@
           terminalOutput.textContent = "";
           return;
         case "help":
-          appendLine("Available commands:\n  help ..... show this list\n  about .... who is Emmad Safdar\n  projects . selected work\n  now ...... what I am building now\n  research . privacy research direction\n  contact .. socials & links\n  email .... copy my email address\n  vpn ...... Kryvnox-VPN on GitHub\n  kryvcord . Kryvcord on GitHub\n  resume ... open my résumé\n  whoami ... print identity\n  clear .... clear the terminal");
+          appendLine("Available commands:\n  help ..... show this list\n  about .... who is Emmad Safdar\n  projects . selected work\n  now ...... what I am building now\n  contact .. socials & links\n  email .... copy my email address\n  vpn ...... Kryvnox-VPN on GitHub\n  resume ... open my résumé\n  whoami ... print identity\n  clear .... clear the terminal");
           break;
         case "whoami":
           appendLine("Emmad Safdar — Founder & Owner of KRYV-NEXUS Technologies.");
           break;
         case "about":
-          appendLine("Indie developer and one-man company in Islamabad / Rawalpindi, Pakistan. I design, code, test, and launch fast, private tools — made in Pakistan, for Pakistan.");
+          appendLine("Indie developer and founder of KRYV-NEXUS Technologies in Islamabad / Rawalpindi, Pakistan. I design, code, test, and launch fast, private tools — made in Pakistan, for Pakistan.");
           appendLine("Learning: Ethical Hacking & Red Team (TryHackMe)");
           appendHTMLLine('<a href="#about">→ Read the About section</a>');
           break;
         case "projects":
-          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Kryvcord — custom Discord client mod (Vencord)\n04 · Privacy Network Research");
+          appendLine("01 · Kryvnox-VPN — Flutter / WireGuard Android client\n02 · Kryvnara OS — privacy-focused OS concept\n03 · Privacy Network Research");
           appendHTMLLine('<a href="#projects">→ See selected work</a>');
           break;
         case "now":
           appendLine("Building Kryvnox-VPN · Exploring Kryvnara OS · Researching privacy beyond a VPN.");
           appendHTMLLine('<a href="#now">→ Currently building</a>');
-          break;
-        case "research":
-          appendLine("Privacy is more than an IP address — DNS requests, fingerprinting, and network behaviour can still reveal context.");
-          appendHTMLLine('<a href="#research">→ Research direction</a> · <a href="https://orcid.org/0009-0006-3514-0136" target="_blank" rel="noopener noreferrer">ORCID profile</a>');
           break;
         case "contact":
         case "socials":
@@ -1571,10 +1515,6 @@
         case "kryvnox":
           appendLine("Opening Kryvnox-VPN on GitHub…");
           window.open("https://github.com/emmadleo9/Kryvnox_VPN", "_blank", "noopener");
-          break;
-        case "kryvcord":
-          appendLine("Opening Kryvcord on GitHub…");
-          window.open("https://github.com/emmadleo9/Kryvcord", "_blank", "noopener");
           break;
         case "resume":
         case "cv":
@@ -1637,13 +1577,15 @@
         })
         .then((repos) => {
           if (!Array.isArray(repos) || repos.length === 0) throw new Error("No repositories returned");
-          const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "kryvcord", "emmadleo9.github.io"];
-          const kryvnexusRepos = repos.filter((repo) => {
-            if (repo.fork) return false;
-            const repoName = String(repo.name || "").toLowerCase();
-            const haystack = `${repoName} ${repo.description || ""}`.toLowerCase();
-            return kryvnexusAllowlist.includes(repoName) || haystack.includes("kryv") || haystack.includes("nexus");
-          });
+           const kryvnexusAllowlist = ["kryvnox_vpn", "krynara-os", "emmadleo9.github.io"];
+           const kryvnexusBlocklist = ["kryvnext", "kryvcord"];
+           const kryvnexusRepos = repos.filter((repo) => {
+             if (repo.fork) return false;
+             const repoName = String(repo.name || "").toLowerCase();
+             if (kryvnexusBlocklist.some((b) => repoName.includes(b))) return false;
+             const haystack = `${repoName} ${repo.description || ""}`.toLowerCase();
+             return kryvnexusAllowlist.includes(repoName) || haystack.includes("kryv") || haystack.includes("nexus");
+           });
           if (kryvnexusRepos.length === 0) {
             githubGrid.innerHTML = '<p class="github-fallback">No public KRYV-NEXUS repositories found yet — see Kryvnox-VPN on <a href="https://github.com/emmadleo9/Kryvnox_VPN" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>';
             return;
@@ -1834,7 +1776,7 @@
     playerToggle.addEventListener("click", () => {
       setPlayerCollapsed(!offlinePlayer.classList.contains("collapsed"));
     });
-    if (window.matchMedia("(max-width: 600px)").matches) setPlayerCollapsed(true);
+    setPlayerCollapsed(true);
 
     audioPlayer.volume = Number(volumeBar.value) / 100;
     loadTrack(0, false);
@@ -1851,227 +1793,60 @@
       }, 1500);
     });
 
-    /* ---------------------------------------------------------------- Rising Lines — canvas behind terminals */
-    (function () {
-      const canvas = document.getElementById("risingLines");
+   <script>
+     (() => {
+       const canvas = document.getElementById("aurora");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      const SEED = 0xc0ffee;
-      const makeRng = (seed) => {
-        let s = seed >>> 0;
-        return () => {
-          s = (s + 0x6d2b79f5) >>> 0;
-          let t = s;
-          t = Math.imul(t ^ (t >>> 15), t | 1);
-          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-      };
-
-      const parseColor = (input) => {
-        if (!input) return [255, 255, 255];
-        const s = input.trim();
-        if (s.startsWith("#")) {
-          let hex = s.slice(1);
-          if (hex.length === 3) hex = hex.split("").map((c) => c + c).join("");
-          const num = parseInt(hex, 16);
-          return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
-        }
-        const m = s.match(/rgba?\(([^)]+)\)/i);
-        if (m) {
-          const parts = m[1].split(",").map((p) => parseFloat(p.trim()));
-          return [parts[0] || 0, parts[1] || 0, parts[2] || 0];
-        }
-        return [255, 255, 255];
-      };
-
-      const C_PARTICLE = parseColor(getComputedStyle(document.documentElement).getPropertyValue("--bright-green").trim() || "#22ff88");
-      const C_HORIZON = parseColor(getComputedStyle(document.documentElement).getPropertyValue("--green").trim() || "#4ade80");
-
-      const state = {
-        w: 0, h: 0, dpr: 1,
-        pX: null, pY: null, pVY: null, pHeight: null,
-        bX: null, bY: null, bVY: null, bR: null,
-        pLife: null, pLifeMax: null,
-        bLife: null, bLifeMax: null,
-        particleCount: 0, blobCount: 0,
-        raf: null, lastT: 0,
-        visible: true,
-      };
-
-      const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(1, Math.floor(canvas.clientWidth || window.innerWidth));
-        const h = Math.max(1, Math.floor(canvas.clientHeight || window.innerHeight));
-        state.w = w; state.h = h; state.dpr = dpr;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        canvas.style.width = w + "px";
-        canvas.style.height = h + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        initParticles();
-      };
-
-      const sampleCenterX = (w, rng) => (rng() + rng() + rng()) / 3 * w;
-      const sampleSparkHeight = (rng, worldScale) => {
-        let tall;
-        if (rng() < 0.12) tall = 70 + rng() * 30;
-        else tall = 20 + Math.pow(rng(), 0.7) * 35;
-        return Math.max(1, Math.floor(tall * worldScale));
-      };
-
-      const initParticles = () => {
-        const { w, h } = state;
-        const area = w * h;
-        const refArea = 800 * 400;
-        const target = Math.max(0, Math.floor((500 * area) / refArea));
-        state.particleCount = Math.min(target, 4000);
-        const n = state.particleCount;
-        state.pX = new Float32Array(n);
-        state.pY = new Float32Array(n);
-        state.pVY = new Float32Array(n);
-        state.pHeight = new Float32Array(n);
-        state.pLife = new Float32Array(n);
-        state.pLifeMax = new Float32Array(n);
-
-        const rng = makeRng(SEED);
-        const horizonY = h - 1;
-        const worldScale = Math.max(0.1, 3.5) / 3.5;
-        for (let i = 0; i < n; i++) {
-          state.pX[i] = sampleCenterX(w, rng);
-          state.pY[i] = horizonY - rng() * horizonY * 0.95;
-          state.pVY[i] = 10 + rng() * 40;
-          state.pHeight[i] = sampleSparkHeight(rng, worldScale);
-          state.pLifeMax[i] = 2 + rng() * 4;
-          state.pLife[i] = rng() * state.pLifeMax[i];
-        }
-
-        const blobTarget = Math.max(0, Math.floor(target * 0.3));
-        state.blobCount = Math.min(blobTarget, 1200);
-        const m = state.blobCount;
-        state.bX = new Float32Array(m);
-        state.bY = new Float32Array(m);
-        state.bVY = new Float32Array(m);
-        state.bR = new Float32Array(m);
-        state.bLife = new Float32Array(m);
-        state.bLifeMax = new Float32Array(m);
-
-        const rng2 = makeRng(SEED + 1);
-        for (let i = 0; i < m; i++) {
-          state.bX[i] = sampleCenterX(w, rng2);
-          state.bY[i] = horizonY - rng2() * horizonY * 0.95;
-          state.bVY[i] = 8 + rng2() * 28;
-          state.bR[i] = (1.5 + Math.pow(rng2(), 1.8) * 3.5) * worldScale;
-          state.bLifeMax[i] = 3 + rng2() * 5;
-          state.bLife[i] = rng2() * state.bLifeMax[i];
-        }
-      };
-
-      const drawFrame = (dt) => {
-        const { w, h } = state;
-        const horizonY = h - 1;
-        const denom = Math.max(1, horizonY);
-        const worldScale = 1;
-        const riseSpeedMul = 0.25 * 10;
-        const opacity = 1;
-
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let w = 0, h = 0, pointer = 0.5, sway = 0.5, visible = true, frame = 0;
+      let ripples = [];
+      const draw = (now) => {
+        const t = now / 1000;
+        sway += (pointer - sway) * 0.04;
+        ripples = ripples.filter((r) => t - r.t < 2);
         ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = "rgb(0,0,0)";
-        ctx.fillRect(0, 0, w, h);
-
+        ctx.clearRect(0, 0, w, h);
         ctx.globalCompositeOperation = "lighter";
-
-        // Horizon blob
-        const rx = w * 0.5;
-        const ry = 40 * worldScale;
-        ctx.save();
-        ctx.translate(w / 2, horizonY);
-        ctx.scale(rx / ry, 1);
-        const hGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
-        hGrad.addColorStop(0, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0.85)`);
-        hGrad.addColorStop(0.35, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0.55)`);
-        hGrad.addColorStop(0.7, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0.2)`);
-        hGrad.addColorStop(1, `rgba(${C_HORIZON[0]},${C_HORIZON[1]},${C_HORIZON[2]},0)`);
-        ctx.fillStyle = hGrad;
-        ctx.fillRect(-ry - 2, -ry - 2, (ry + 2) * 2, (ry + 2) * 2);
-        ctx.restore();
-
-        // Blobs
-        for (let i = 0; i < state.blobCount; i++) {
-          const effVy = state.bVY[i] * (1.0 + riseSpeedMul);
-          state.bY[i] -= effVy * dt;
-          if (state.bY[i] < -state.bR[i] * 2) {
-            const rng2 = makeRng(SEED + 1 + i);
-            state.bX[i] = sampleCenterX(w, rng2);
-            state.bY[i] = horizonY - rng2() * 10;
-            state.bVY[i] = 8 + rng2() * 28;
-            state.bR[i] = (1.5 + Math.pow(rng2(), 1.8) * 3.5) * worldScale;
+        for (let x = 0; x < w; x += 6) {
+          const u = x / w;
+          const wave = Math.sin(u * 7 + t * 0.5 + sway * 3) + 0.5 * Math.sin(u * 19 - t * 0.8);
+          let lift = 0;
+          for (const r of ripples) {
+            const age = t - r.t;
+            const d = Math.abs(x - r.x) - age * 420;
+            lift += Math.exp(-d * d / 3000) * (1 - age / 2);
           }
-          const t = Math.max(0, Math.min(1, (horizonY - state.bY[i]) / denom));
-          const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
-          const a = fade * opacity;
-          if (a < 0.01) continue;
-          const cx = state.bX[i], cy = state.bY[i], r = state.bR[i];
-          const bGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-          const ac = Math.min(1, a);
-          bGrad.addColorStop(0, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac})`);
-          bGrad.addColorStop(0.4, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac * 0.45})`);
-          bGrad.addColorStop(1, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},0)`);
-          ctx.fillStyle = bGrad;
-          ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-          if (r > 2.5) {
-            ctx.fillStyle = `rgba(255,255,255,${ac})`;
-            ctx.fillRect(Math.floor(cx), Math.floor(cy), 1, 1);
-          }
-        }
-
-        // Sparks
-        const rngS = makeRng(SEED + 2);
-        for (let i = 0; i < state.particleCount; i++) {
-          const effVy = state.pVY[i] * (1.0 + riseSpeedMul);
-          state.pY[i] -= effVy * dt;
-          if (state.pY[i] < -state.pHeight[i]) {
-            state.pX[i] = sampleCenterX(w, rngS);
-            state.pY[i] = horizonY - rngS() * 10;
-            state.pVY[i] = 10 + rngS() * 40;
-            state.pHeight[i] = sampleSparkHeight(rngS, worldScale);
-          }
-          const t = Math.max(0, Math.min(1, (horizonY - state.pY[i]) / denom));
-          const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
-          const a = fade * opacity;
-          if (a < 0.01) continue;
-          const px = Math.floor(state.pX[i]), py = Math.floor(state.pY[i]);
-          const lineHeight = state.pHeight[i];
-          const ac = Math.min(1, a);
-          const sGrad = ctx.createLinearGradient(0, py, 0, py + lineHeight);
-          sGrad.addColorStop(0, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},0)`);
-          sGrad.addColorStop(0.7, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac})`);
-          sGrad.addColorStop(1, `rgba(${C_PARTICLE[0]},${C_PARTICLE[1]},${C_PARTICLE[2]},${ac})`);
-          ctx.fillStyle = sGrad;
-          ctx.fillRect(px, py, 1, lineHeight);
+          const bottom = h * (0.68 + wave * 0.09) - lift * 60;
+          const top = bottom - h * (0.38 + 0.14 * Math.sin(u * 31 + t));
+          const a = 0.2 + 0.1 * Math.sin(u * 53 + t * 1.3) + lift * 0.4;
+          const g = ctx.createLinearGradient(0, top, 0, bottom);
+          g.addColorStop(0, "rgba(20,120,110,0)");
+          g.addColorStop(0.75, `rgba(34,255,136,${a})`);
+          g.addColorStop(1, "rgba(34,255,136,0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(x, top, 4, bottom - top);
         }
       };
-
-      const loop = (t) => {
-        if (!state.visible) { state.raf = requestAnimationFrame(loop); return; }
-        const dt = state.lastT ? Math.min(0.05, (t - state.lastT) / 1000) : 1 / 60;
-        state.lastT = t;
-        drawFrame(dt);
-        state.raf = requestAnimationFrame(loop);
+      const loop = (now) => { draw(now); frame = visible ? requestAnimationFrame(loop) : 0; };
+      const resize = () => {
+        w = canvas.width = canvas.clientWidth;
+        h = canvas.height = canvas.clientHeight;
+        if (still) draw(0);
       };
-
-      const onResize = () => { resize(); };
-      window.addEventListener("resize", onResize, { passive: true });
-      window.addEventListener("orientationchange", onResize, { passive: true });
-
-      const visCb = () => { state.visible = !document.hidden; if (state.visible && !state.lastT) { state.lastT = performance.now(); state.raf = requestAnimationFrame(loop); } };
-      document.addEventListener("visibilitychange", visCb);
-
+      window.addEventListener("resize", resize);
       resize();
-      state.lastT = performance.now();
-      state.raf = requestAnimationFrame(loop);
+      if (still) return;
+      const hero = canvas.parentElement;
+      hero.addEventListener("pointermove", (e) => { pointer = e.clientX / w; });
+      hero.addEventListener("pointerdown", (e) => { ripples.push({ x: e.clientX, t: performance.now() / 1000 }); });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !frame) frame = requestAnimationFrame(loop);
+      }).observe(hero);
+      frame = requestAnimationFrame(loop);
     })();
   </script>
 </body>
