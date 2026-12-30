@@ -560,3 +560,5 @@ input:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+footer { background: #050505; }
