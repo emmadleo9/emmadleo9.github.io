@@ -1,0 +1,13 @@
+.folder-shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: 150px 260px; padding: 370px 0 56px; }
+.folder-slot { margin: 0; text-align: center; }
+.folder-slot figcaption { margin-top: 18px; color: var(--muted); font-size: 12px; }
+.folder-root[data-open] { z-index: 2; }
+.folder-root .folder-item { border: 1px solid var(--bright-green); }
+.folder-root .folder-doc-title { color: var(--bright-green); white-space: normal; }
+.folder-root .folder-doc-text { margin-top: 0; color: var(--text); }
+.folder-root .folder-doc-line, .folder-root .folder-doc-block { background: var(--border); }
+.folder-root .folder-face-outer { border: 1px solid var(--green); }
+.folder-root .folder-tab-text { color: var(--bright-green); }
+@media (max-width: 700px) { .folder-shelf { flex-direction: column; align-items: center; gap: 310px; padding-top: 310px; } }
+.folder-root .folder-doc-title { flex: none; overflow-wrap: anywhere; }
+.folder-root .folder-doc-line, .folder-root .folder-doc-block { display: none; }

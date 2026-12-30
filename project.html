@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | KRYV-NEXUS Technologies</title>
+  <style>
+    body { margin: 0; background: #050505; color: #d3ded5; font: 15px/1.7 "JetBrains Mono", Consolas, monospace; }
+    main { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+    a { color: #22ff88; }
+    h1 { color: #22ff88; font-size: clamp(28px, 7vw, 48px); line-height: 1.25; overflow-wrap: anywhere; }
+    .box { border: 1px solid #245436; background: #080a08; padding: 20px; margin-top: 24px; }
+    .muted { color: #a4b5a8; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="index.html#projects">← Back to projects</a>
+    <h1 id="title">Project</h1>
+    <p id="about" class="muted"></p>
+    <p id="meta" class="muted"></p>
+    <a id="repo" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    <div id="details"></div>
+    <section class="box" id="readmeBox"><strong>README</strong><pre id="readme">Loading…</pre></section>
+  </main>
+  <script>
+  (() => {
+    // Only projects listed here have a page.
+    const INFO = {
+  "krynara-os": [
+    "Krynara-OS",
+    "No cloud. Your device, your data, your choices.",
+    [
+      [
+        "Why",
+        "To bring discarded devices back to life, and help beginners learn to defend themselves and stay private."
+      ],
+      [
+        "The rule",
+        "Take from the internet, never send back. Uploading is always your own choice."
+      ],
+      [
+        "The goal",
+        "Run well on small hardware, like a phone with 2GB RAM, from its own disk, a pen drive or an SD card. A goal, not yet tested."
+      ],
+      [
+        "Latest milestone",
+        "Linux 6.6.100 LTS kernel and Buildroot built."
+      ],
+      [
+        "Planned",
+        "Deep customisation, a local AI assistant based on Open Ultron, gaming and entertainment setups, and an alternative to Android, Windows and iOS."
+      ]
+    ]
+  ],
+  "krynara-hud": [
+    "Krynara-HUD",
+    "Local-first. No telemetry. You control your data.",
+    [
+      [
+        "Layers",
+        "React/TypeScript UI → Node backend → Rust sidecar → local services"
+      ],
+      [
+        "Sections",
+        "Console, gateway, core, messaging, WhatsApp (Baileys), Discord, map, local AI chat (Ollama)"
+      ],
+      [
+        "Progress",
+        "Working prototype. Split from the OS repo. MIT license."
+      ],
+      [
+        "Next",
+        "Cleaner repo, real gateway controls with Kryvnox, design system with Vineeta, desktop app, then Krynara-OS."
+      ]
+    ]
+  ],
+  "kryvnox_vpn": [
+    "Kryvnox VPN",
+    "Free. No ads. No account.",
+    [
+      [
+        "Why I built it",
+        "I was tired of ads and of paying for Pro plans to get more countries and more control."
+      ],
+      [
+        "My idea: hide in public",
+        "In hide and seek, the bigger the crowd, the harder you are to find. So I use public servers, and aim to change the route every 7 minutes. This is my idea, not a proven guarantee."
+      ],
+      [
+        "Working now",
+        "Manual mode with your own WireGuard or OpenVPN configuration. Kill switch and leak protection, tested by me, not independently audited."
+      ],
+      [
+        "In progress",
+        "Automatic mode, three-hop routing and a free onion option."
+      ],
+      [
+        "Be careful",
+        "No tool is 100% secure. Whoever runs a public server can see where your traffic goes. Do not rely on this for high-risk work."
+      ]
+    ]
+  ],
+  "research": [
+    "Privacy Network Research",
+    "Does a VPN alone protect identity? No.",
+    [
+      [
+        "A VPN hides",
+        "Your IP address from sites, and your traffic from the local network."
+      ],
+      [
+        "A VPN does not hide",
+        "Your browser fingerprint, or who you are when you log in. DNS can leak if it is set up badly."
+      ],
+      [
+        "Also studied",
+        "DNS leaks, TLS SNI, MAC vs IMEI, sing-box three-hop routing, volunteer and residential networks and their abuse risks."
+      ],
+      [
+        "Principle",
+        "Never sell unsafe identifier sharing as a solution."
+      ]
+    ]
+  ],
+  "emmadleo9.github.io": [
+    "Portfolio",
+    "6 years. One phone. Free for everyone.",
+    [
+      [
+        "Built with",
+        "HTML, CSS, JavaScript and React (folders), hosted on GitHub Pages."
+      ],
+      [
+        "AI credit",
+        "Built with AI help. Story, decisions and testing are mine."
+      ]
+    ]
+  ],
+  "kryvnex-browser": [
+    "KryvNex Browser",
+    "A privacy browser on Firefox/Gecko, not Chromium.",
+    [
+      [
+        "Why Gecko",
+        "It is built for privacy first."
+      ],
+      [
+        "Goals",
+        "Its own design, gaming-browser style, speed to match Chrome and Edge, and Kryvnox VPN built in for free."
+      ],
+      [
+        "Status",
+        "In development."
+      ]
+    ]
+  ]
+};
+    const $ = (id) => document.getElementById(id);
+    const name = new URLSearchParams(location.search).get("p") || "";
+    if (!Object.hasOwn(INFO, name.toLowerCase())) {
+      $("title").textContent = "Project not found";
+      $("repo").hidden = true;
+      $("readme").textContent = "";
+    } else {
+      const info = Object.hasOwn(INFO, name.toLowerCase()) ? INFO[name.toLowerCase()] : null;
+      const api = "https://api.github.com/repos/emmadleo9/" + name;
+      $("title").textContent = info ? info[0] : name.replaceAll("_", "-");
+      document.title = $("title").textContent + " | KRYV-NEXUS Technologies";
+      $("about").textContent = info[1];
+      info[2].forEach(([head, text]) => {
+        const box = document.createElement("section");
+        box.className = "box";
+        const h = document.createElement("strong");
+        const t = document.createElement("p");
+        h.textContent = head;
+        t.textContent = text;
+        box.append(h, t);
+        $("details").append(box);
+      });
+      $("repo").href = "https://github.com/emmadleo9/" + name;
+      if (name === "research") {
+        $("repo").href = "https://orcid.org/0009-0006-3514-0136";
+        $("repo").textContent = "ORCID profile →";
+        $("readmeBox").hidden = true;
+        return;
+      }
+      fetch(api).then((r) => r.ok ? r.json() : Promise.reject()).then((repo) => {
+        if (!info) $("about").textContent = repo.description || "No description yet.";
+        $("meta").textContent = [repo.language, "Updated " + new Date(repo.pushed_at).toLocaleDateString()].filter(Boolean).join(" · ");
+      }).catch(() => {});
+      fetch(api + "/readme", { headers: { Accept: "application/vnd.github.raw+json" } })
+        .then((r) => r.ok ? r.text() : Promise.reject())
+        .then((text) => { $("readme").textContent = text; })
+        .catch(() => { $("readme").textContent = "README not available here. See the repository on GitHub."; });
+    }
+  })();
+  </script>
+</body>
+</html>

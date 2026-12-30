@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Story | Emmad Safdar</title>
+  <style>
+    body { margin: 0; background: #050505; color: #d3ded5; font: 15px/1.7 "JetBrains Mono", Consolas, monospace; overflow-x: hidden; }
+    main { width: min(640px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 80px; }
+    a { color: #22ff88; }
+    h1 { color: #22ff88; font-size: clamp(30px, 8vw, 52px); line-height: 1.2; }
+    .card { border: 1px solid #245436; background: #080a08; padding: 24px; margin-top: 56px; }
+    .card span { color: #4ade80; font-size: 12px; text-transform: uppercase; }
+    .card h2 { color: #22ff88; margin: 8px 0; font-size: 22px; }
+    .card p { margin: 0; color: #a4b5a8; }
+    .card.hide { opacity: 0; transform: translateY(48px) scale(0.96); }
+    .card { transition: opacity 0.7s ease, transform 0.7s ease; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="index.html#story">← Back</a>
+    <h1>My story.</h1>
+    <p>Scroll. It unfolds.</p>
+    <article class="card"><span>01 · Start</span><h2>6 years. One phone.</h2><p>It was my school, my lab, my window. Limited device, unlimited curiosity.</p></article>
+    <article class="card"><span>02 · Before</span><h2>Soft heart.</h2><p>I ran communities like family and gave people my time, energy and loyalty first.</p></article>
+    <article class="card"><span>03 · Turn</span><h2>Pain became fuel.</h2><p>People can leave. Systems can lock you out. Waiting does not build a future.</p></article>
+    <article class="card"><span>04 · Build</span><h2>Design. Code. Ship.</h2><p>I stopped only consuming and started building. Test, launch, repeat.</p></article>
+    <article class="card"><span>05 · Frustration</span><h2>Ads and Pro plans.</h2><p>I used VPNs a lot and got tired of paying for reach and control. So I started my own.</p></article>
+    <article class="card"><span>06 · Solo</span><h2>Three months alone.</h2><p>I founded KRYV-NEXUS. OS idea, VPN, HUD prototype, portfolio, research.</p></article>
+    <article class="card"><span>07 · Together</span><h2>Two builders.</h2><p>Vineeta Arya joined in December 2026 as Co-Lead. I take systems, she takes design.</p></article>
+    <article class="card"><span>08 · Now</span><h2>Gates outside. Soft inside.</h2><p>I protect my time and build real things instead of only talking.</p></article>
+    <article class="card"><span>09 · Next</span><h2>Free for everyone.</h2><p>A privacy-first ecosystem that works even on a weak device.</p></article>
+  </main>
+  <script>
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const watch = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.remove("hide"); watch.unobserve(e.target); }
+      }), { threshold: 0.15 });
+      document.querySelectorAll(".card").forEach((card) => { card.classList.add("hide"); watch.observe(card); });
+    }
+  </script>
+</body>
+</html>
