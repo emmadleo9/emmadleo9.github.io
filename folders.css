@@ -288,6 +288,9 @@
   flex-direction: column;
   gap: calc(6px * var(--folder-scale));
   padding: calc(14px * var(--folder-scale)) calc(13px * var(--folder-scale));
+  background: #080a08;
+  border: 1px solid #245436;
+  border-radius: calc(7px * var(--folder-scale));
 }
 
 .folder-doc-title {
