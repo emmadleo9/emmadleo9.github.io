@@ -13,6 +13,7 @@ const COMPANY = [
 const SOLO = [
   { title: 'Privacy Research', description: 'What a VPN hides', url: GH + 'research' },
   { title: 'Portfolio', description: 'This website', url: GH + 'emmadleo9.github.io' },
+  { title: 'Kryvcord', description: 'Discord Phoenix plugin platform', url: GH + 'Kryvcord' },
 ];
 
 function App() {
@@ -35,7 +36,7 @@ function App() {
         paperColor="#0b140e"
         draggable={false}
         zoomOnClick={false}
-        onItemClick={item => { window.location.href = 'project.html?p=' + encodeURIComponent(item.url.slice(GH.length)); }}
+        onItemClick={item => { window.openPage('project.html?p=' + encodeURIComponent(item.url.slice(GH.length))); }}
       />
       <figcaption>{caption}</figcaption>
     </figure>
