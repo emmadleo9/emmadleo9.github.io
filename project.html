@@ -12,6 +12,16 @@
     .box { border: 1px solid #245436; background: #080a08; padding: 20px; margin-top: 24px; }
     .muted { color: #a4b5a8; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; }
+    #readme { overflow-wrap: anywhere; font-size: 14px; }
+    #readme h1, #readme h2, #readme h3 { color: #22ff88; line-height: 1.35; margin: 28px 0 10px; }
+    #readme h1 { font-size: 24px; } #readme h2 { font-size: 19px; border-bottom: 1px solid #245436; padding-bottom: 6px; } #readme h3 { font-size: 16px; }
+    #readme pre { background: #000; border: 1px solid #245436; padding: 12px; overflow-x: auto; }
+    #readme code { background: #0f1a12; padding: 1px 4px; } #readme pre code { background: none; padding: 0; }
+    #readme table { display: block; overflow-x: auto; border-collapse: collapse; }
+    #readme th, #readme td { border: 1px solid #245436; padding: 6px 10px; text-align: left; }
+    #readme blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid #4ade80; color: #a4b5a8; }
+    #readme img { max-width: 100%; height: auto; }
+    main { background: rgba(5,5,5,0.85); padding-left: 20px !important; padding-right: 20px !important; box-sizing: border-box; }
   </style>
 </head>
 <body>
@@ -22,12 +32,14 @@
     <p id="meta" class="muted"></p>
     <a id="repo" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
     <div id="details"></div>
-    <section class="box" id="readmeBox"><strong>README</strong><pre id="readme">Loading…</pre></section>
+    <section class="box" id="readmeBox"><strong>README</strong><div id="readme">Loading…</div></section>
   </main>
+  <script src="readme.js"></script>
   <script>
   (() => {
     // Only projects listed here have a page.
     const INFO = {
+  "kryvcord": ["Kryvcord", "Client-mod and plugin platform for Discord Phoenix, written in Rust.", [["Note", "Modifying the Discord client may break Discord's terms. Use at your own risk."]]],
   "krynara-os": [
     "Krynara-OS",
     "No cloud. Your device, your data, your choices.",
@@ -192,10 +204,11 @@
       }).catch(() => {});
       fetch(api + "/readme", { headers: { Accept: "application/vnd.github.raw+json" } })
         .then((r) => r.ok ? r.text() : Promise.reject())
-        .then((text) => { $("readme").textContent = text; })
+        .then((text) => { showReadme($("readme"), text, name); })
         .catch(() => { $("readme").textContent = "README not available here. See the repository on GitHub."; });
     }
   })();
   </script>
+  <script src="glitch.js"></script>
 </body>
 </html>
