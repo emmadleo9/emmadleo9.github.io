@@ -1,0 +1,40 @@
+name: Update activity graph
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='query { user(login: "emmadleo9") { contributionsCollection {
+            totalCommitContributions totalPullRequestContributions
+            contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }' \
+            --jq '.data.user.contributionsCollection' > activity.json
+      - name: Fetch recent commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HIDDEN: ${{ secrets.HIDDEN_REPOS }}
+        run: |
+          # No hide list means no commit list, so a hidden repo can never slip out.
+          echo '[]' > recent.json
+          if [ -n "$HIDDEN" ]; then
+            gh api 'search/commits?q=author:emmadleo9+is:public&sort=author-date&order=desc&per_page=100' > found.json
+            jq --arg hidden "$HIDDEN" -f .github/recent.jq found.json > recent.json
+          fi
+          jq --slurpfile recent recent.json '. + {recent: $recent[0]}' activity.json > merged.json
+          mv merged.json activity.json
+          rm -f found.json recent.json
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activity.json
+          git diff --cached --quiet || (git commit -m "Update activity graph" && git push)
